@@ -5,1013 +5,1310 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LeadWase</title>
 <style>
-:root {
-  --black:#0A0A0A; --black2:#141414; --black3:#1E1E1E;
-  --gray1:#2A2A2A; --gray2:#444; --gray3:#888; --gray4:#BBB; --gray5:#E8E8E8;
-  --white:#FFF; --off:#F9F9F7;
-  --green:#1A7A3C; --green2:#22A050; --green3:#2DC56A;
-  --green-light:#E8F5EE; --green-pale:#F0FAF4;
-  --red:#C0392B; --gold:#C9A84C;
-  --serif:'Times New Roman',Times,serif;
+:root{
+  --black:#0A0A0A;--gray1:#2A2A2A;--gray2:#444;--gray3:#888;--gray4:#BBB;--gray5:#E8E8E8;
+  --white:#FFF;--off:#F9F9F7;
+  --green:#1A7A3C;--green2:#22A050;--green3:#2DC56A;--gp:#F0FAF4;--gl:#E8F5EE;
+  --red:#C0392B;--gold:#C9A84C;
+  --s:'Times New Roman',Times,serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:var(--serif);background:var(--white);color:var(--black);min-height:100vh;overflow-x:hidden;}
+body{font-family:var(--s);background:var(--white);color:var(--black);min-height:100vh;overflow-x:hidden;}
 
-/* ── PROTO BAR ── */
-.proto-bar{
-  position:fixed;top:0;left:0;right:0;z-index:9999;
-  background:var(--black);border-bottom:2px solid var(--green);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;height:48px;
-}
-.proto-logo{font-family:var(--serif);font-size:16px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
-.proto-logo em{color:var(--green3);font-style:normal;}
-.proto-nav{display:flex;gap:3px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-.proto-nav::-webkit-scrollbar{display:none;}
-.pnav-btn{
-  padding:5px 10px;border:1px solid var(--gray1);background:transparent;
-  color:var(--gray4);font-family:var(--serif);font-size:11px;cursor:pointer;
-  transition:all .2s;border-radius:3px;letter-spacing:.3px;white-space:nowrap;
-}
-.pnav-btn:hover{border-color:var(--green2);color:var(--green3);}
-.pnav-btn.active{background:var(--green);border-color:var(--green);color:var(--white);font-weight:bold;}
+/* PROTO BAR */
+.pb{position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--black);border-bottom:2px solid var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:46px;}
+.pb-logo{font-size:15px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.pb-logo em{color:var(--green3);font-style:normal;}
+.pb-nav{display:flex;gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.pb-nav::-webkit-scrollbar{display:none;}
+.pn{padding:5px 10px;border:1px solid var(--gray1);background:transparent;color:var(--gray4);font-family:var(--s);font-size:11px;cursor:pointer;border-radius:3px;white-space:nowrap;transition:all .2s;}
+.pn:hover{border-color:var(--green2);color:var(--green3);}
+.pn.active{background:var(--green);border-color:var(--green);color:var(--white);font-weight:bold;}
 
-/* ── PAGE SYSTEM ── */
-.page{display:none;padding-top:48px;min-height:100vh;animation:reveal .3s ease;}
+/* PAGES */
+.page{display:none;padding-top:46px;min-height:100vh;animation:rv .3s ease;}
 .page.active{display:block;}
-@keyframes reveal{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes rv{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 
-/* ── MAIN NAV ── */
-.main-nav{
-  background:var(--white);border-bottom:1px solid var(--gray5);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 20px;height:56px;position:sticky;top:48px;z-index:100;
-}
-.nav-logo{font-family:var(--serif);font-size:20px;font-weight:bold;color:var(--black);letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
-.nav-logo em{color:var(--green);font-style:normal;}
-.nav-items{display:flex;gap:20px;align-items:center;}
-.nav-item{font-family:var(--serif);font-size:13px;color:var(--gray2);cursor:pointer;transition:color .2s;letter-spacing:.3px;}
-.nav-item:hover{color:var(--green);}
-.nav-items .nav-item:not(:last-child){display:none;}
-.nav-cta{
-  padding:9px 18px;background:var(--green);color:var(--white);border:none;
-  font-family:var(--serif);font-size:12px;font-weight:bold;letter-spacing:.5px;
-  text-transform:uppercase;cursor:pointer;transition:all .2s;border-radius:2px;white-space:nowrap;
-}
-.nav-cta:hover{background:var(--green2);}
+/* TOP NAV */
+.tnav{background:var(--white);border-bottom:1px solid var(--gray5);display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:54px;position:sticky;top:46px;z-index:100;}
+.tlogo{font-size:19px;font-weight:bold;color:var(--black);letter-spacing:1px;text-transform:uppercase;cursor:pointer;}
+.tlogo em{color:var(--green);font-style:normal;}
+.tlinks{display:flex;gap:14px;align-items:center;}
+.tlink{font-size:13px;color:var(--gray2);cursor:pointer;transition:color .2s;}
+.tlink:hover{color:var(--green);}
+.tbtn{padding:8px 16px;background:var(--green);color:var(--white);border:none;font-family:var(--s);font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;white-space:nowrap;}
+.tbtn:hover{background:var(--green2);}
 
-/* ── HERO ── */
-.hero{display:flex;flex-direction:column;min-height:auto;}
-.hero-left{
-  background:var(--black);padding:48px 24px;
-  display:flex;flex-direction:column;justify-content:center;
-  position:relative;overflow:hidden;
-}
-.hero-left::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3));}
-.hero-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green3);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--green3);}
-.hero-h1{font-family:var(--serif);font-size:clamp(36px,9vw,76px);font-weight:bold;line-height:1.05;letter-spacing:-1px;color:var(--white);margin-bottom:20px;}
-.hero-h1 .hl{color:var(--green3);font-style:italic;}
-.hero-p{font-size:15px;color:var(--gray4);line-height:1.8;margin-bottom:36px;font-style:italic;}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-.hero-right{display:none;}
+/* UTILS */
+.sec{padding:52px 18px;}
+.sec-w{background:var(--white);}
+.sec-b{background:var(--black);}
+.sec-o{background:var(--off);}
+.ey{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ey::before{content:'';display:block;width:20px;height:1px;background:var(--green);}
+.sec-b .ey{color:var(--green3);}
+.sec-b .ey::before{background:var(--green3);}
+.h2{font-size:clamp(24px,6vw,44px);font-weight:bold;color:var(--black);margin-bottom:12px;line-height:1.1;letter-spacing:-.5px;}
+.sec-b .h2{color:var(--white);}
+.sub{font-size:14px;color:var(--gray2);line-height:1.8;margin-bottom:32px;font-style:italic;}
+.sec-b .sub{color:var(--gray3);}
+.btn-g{padding:12px 22px;background:var(--green);color:var(--white);border:none;font-family:var(--s);font-size:13px;font-weight:bold;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;}
+.btn-g:hover{background:var(--green2);}
+.btn-o{padding:12px 22px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.3);font-family:var(--s);font-size:13px;cursor:pointer;border-radius:2px;transition:all .2s;}
+.btn-o:hover{border-color:var(--white);}
+.btn-blk{padding:12px 22px;background:var(--black);color:var(--white);border:none;font-family:var(--s);font-size:13px;font-weight:bold;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;width:100%;}
+.btn-blk:hover{background:var(--green);}
 
-/* ── BUTTONS ── */
-.btn-green{padding:13px 24px;background:var(--green);color:var(--white);border:none;font-family:var(--serif);font-size:13px;font-weight:bold;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-radius:2px;}
-.btn-green:hover{background:var(--green2);}
-.btn-outline-white{padding:13px 24px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.3);font-family:var(--serif);font-size:13px;letter-spacing:.5px;cursor:pointer;transition:all .2s;border-radius:2px;}
-.btn-outline-white:hover{border-color:var(--white);}
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fl{font-size:10px;font-weight:bold;color:var(--black);letter-spacing:1px;text-transform:uppercase;}
+.fi{padding:11px 14px;border:1px solid var(--gray5);background:var(--white);font-family:var(--s);font-size:14px;color:var(--black);outline:none;border-radius:2px;width:100%;transition:border-color .2s;}
+.fi:focus{border-color:var(--green);}
+.fi::placeholder{color:var(--gray4);font-style:italic;}
+.fi.err{border-color:var(--red);}
+.frow{display:grid;grid-template-columns:1fr;gap:12px;}
+.err-msg{font-size:11px;color:var(--red);margin-top:4px;display:none;}
+.err-msg.show{display:block;}
 
-/* ── STATS BAR ── */
-.stats-bar{background:var(--green);padding:20px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.stat-block{text-align:center;}
-.stat-n{font-family:var(--serif);font-size:26px;font-weight:bold;color:var(--white);display:block;}
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:var(--white);padding:12px 24px;border-radius:4px;font-size:13px;z-index:99999;transition:transform .3s;border-left:3px solid var(--green);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.err{border-left-color:var(--red);}
+
+/* MODAL */
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9000;align-items:center;justify-content:center;padding:16px;}
+.mover.open{display:flex;}
+.mbox{background:var(--white);padding:28px 22px;max-width:440px;width:100%;text-align:center;border-top:4px solid var(--green);animation:rv .3s ease;}
+.micon{font-size:40px;margin-bottom:12px;}
+.mtitle{font-family:var(--s);font-size:20px;font-weight:bold;margin-bottom:10px;}
+.mtext{font-size:13px;color:var(--gray2);line-height:1.8;margin-bottom:16px;font-style:italic;}
+.mid{background:var(--black);color:var(--green3);font-family:'Courier New',monospace;font-size:18px;letter-spacing:4px;padding:12px 20px;display:inline-block;margin-bottom:8px;}
+.mpwd{background:var(--off);border:1px solid var(--gray5);font-family:'Courier New',monospace;font-size:14px;letter-spacing:2px;padding:10px 18px;display:inline-block;color:var(--black);margin-bottom:16px;}
+.mnote{font-size:11px;color:var(--gray3);font-style:italic;margin-bottom:20px;}
+.mbtn{padding:12px 28px;background:var(--green);color:var(--white);border:none;font-family:var(--s);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;}
+
+/* ══ PAGE ACCUEIL ══ */
+.hero{background:var(--black);padding:52px 18px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3));}
+.hero-ey{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green3);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.hero-ey::before{content:'';display:block;width:24px;height:1px;background:var(--green3);}
+.hero-h1{font-size:clamp(36px,9vw,72px);font-weight:bold;line-height:1.05;letter-spacing:-1px;color:var(--white);margin-bottom:18px;}
+.hero-h1 em{color:var(--green3);font-style:italic;}
+.hero-p{font-size:14px;color:var(--gray4);line-height:1.8;margin-bottom:32px;font-style:italic;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.stats{background:var(--green);display:grid;grid-template-columns:repeat(3,1fr);padding:18px;}
+.stat{text-align:center;}
+.stat-n{font-size:24px;font-weight:bold;color:var(--white);display:block;}
 .stat-n em{color:var(--green3);font-style:normal;}
 .stat-l{font-size:9px;color:rgba(255,255,255,.7);letter-spacing:1px;text-transform:uppercase;}
-
-/* ── SECTIONS ── */
-.sec-white{background:var(--white);padding:60px 20px;}
-.sec-black{background:var(--black);padding:60px 20px;}
-.sec-off{background:var(--off);padding:60px 20px;}
-.sec-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
-.sec-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--green);}
-.sec-h2{font-family:var(--serif);font-size:clamp(26px,6vw,48px);font-weight:bold;letter-spacing:-.5px;color:var(--black);margin-bottom:14px;line-height:1.1;}
-.sec-black .sec-h2{color:var(--white);}
-.sec-sub{font-size:15px;color:var(--gray2);line-height:1.8;margin-bottom:40px;font-style:italic;}
-.sec-black .sec-sub{color:var(--gray3);}
-
-/* ── PRODUCTS GRID ── */
-.products-grid{display:grid;grid-template-columns:1fr;gap:20px;}
-.product-card{background:var(--white);border:1px solid var(--gray5);padding:28px;position:relative;transition:all .25s;cursor:pointer;}
-.product-card:hover{border-color:var(--green);}
-.product-card.featured{border:2px solid var(--green);background:var(--green-pale);}
-.featured-badge{position:absolute;top:0;right:24px;transform:translateY(-50%);background:var(--green);color:var(--white);font-size:9px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;}
-.p-type{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
-.p-name{font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--black);margin-bottom:8px;}
-.p-desc{font-size:13px;color:var(--gray2);line-height:1.7;margin-bottom:20px;font-style:italic;}
-.p-price{font-family:var(--serif);font-size:36px;font-weight:bold;color:var(--black);margin-bottom:4px;line-height:1;}
-.p-price span{font-size:14px;font-weight:normal;color:var(--gray3);}
-.p-features{list-style:none;margin:20px 0 28px;border-top:1px solid var(--gray5);padding-top:16px;}
-.p-features li{font-size:13px;color:var(--gray2);padding:6px 0;border-bottom:1px dotted var(--gray5);display:flex;align-items:center;gap:8px;}
-.p-features li::before{content:'✓';color:var(--green);font-weight:bold;font-size:14px;flex-shrink:0;}
-
-/* ── STEPS ── */
-.steps-row{display:grid;grid-template-columns:1fr;gap:0;}
-.step-block{padding:36px 24px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;}
-.step-block:last-child{border-bottom:none;}
-.step-number{font-family:var(--serif);font-size:60px;font-weight:bold;color:rgba(255,255,255,.04);line-height:1;position:absolute;top:20px;right:20px;}
-.step-icon{width:40px;height:40px;border:1px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;}
-.step-title{font-family:var(--serif);font-size:17px;font-weight:bold;color:var(--white);margin-bottom:10px;}
-.step-desc{font-size:13px;color:var(--gray3);line-height:1.8;font-style:italic;}
-
-/* ── TESTIMONIALS ── */
-.testi-grid{display:grid;grid-template-columns:1fr;gap:16px;}
-.testi-card{background:var(--white);border:1px solid var(--gray5);padding:24px;transition:all .2s;}
-.testi-card:hover{border-color:var(--green);}
-.testi-quote{font-size:13px;color:var(--gray2);line-height:1.8;font-style:italic;margin-bottom:16px;border-left:2px solid var(--green);padding-left:14px;}
-.testi-author{font-size:12px;font-weight:bold;color:var(--black);text-transform:uppercase;letter-spacing:1px;}
-.testi-role{font-size:11px;color:var(--gray3);margin-top:2px;}
-
-/* ── FAQ ── */
+.card-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+.card{background:var(--white);border:1px solid var(--gray5);padding:24px;position:relative;transition:all .25s;cursor:pointer;}
+.card:hover{border-color:var(--green);}
+.card.feat{border:2px solid var(--green);background:var(--gp);}
+.cbadge{position:absolute;top:0;right:20px;transform:translateY(-50%);background:var(--green);color:var(--white);font-size:9px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;}
+.ctype{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+.cname{font-size:20px;font-weight:bold;color:var(--black);margin-bottom:6px;}
+.cdesc{font-size:13px;color:var(--gray2);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.cprice{font-size:32px;font-weight:bold;color:var(--black);margin-bottom:4px;line-height:1;}
+.cprice span{font-size:13px;font-weight:normal;color:var(--gray3);}
+.cfeats{list-style:none;margin:16px 0 22px;border-top:1px solid var(--gray5);padding-top:14px;}
+.cfeats li{font-size:12px;color:var(--gray2);padding:5px 0;border-bottom:1px dotted var(--gray5);display:flex;align-items:center;gap:8px;}
+.cfeats li::before{content:'✓';color:var(--green);font-weight:bold;flex-shrink:0;}
+.steps{display:grid;grid-template-columns:1fr;gap:0;}
+.step{padding:32px 20px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;}
+.step:last-child{border-bottom:none;}
+.snum{font-size:56px;font-weight:bold;color:rgba(255,255,255,.04);line-height:1;position:absolute;top:16px;right:16px;}
+.sicon{width:38px;height:38px;border:1px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px;}
+.stitle{font-size:16px;font-weight:bold;color:var(--white);margin-bottom:8px;}
+.sdesc{font-size:13px;color:var(--gray3);line-height:1.8;font-style:italic;}
+.testis{display:grid;grid-template-columns:1fr;gap:14px;}
+.testi{background:var(--white);border:1px solid var(--gray5);padding:22px;}
+.tq{font-size:13px;color:var(--gray2);line-height:1.8;font-style:italic;margin-bottom:14px;border-left:2px solid var(--green);padding-left:14px;}
+.ta{font-size:12px;font-weight:bold;color:var(--black);text-transform:uppercase;letter-spacing:1px;}
+.tr{font-size:11px;color:var(--gray3);margin-top:2px;}
 .faq-list{max-width:100%;}
-.faq-item{border-bottom:1px solid var(--gray5);padding:20px 0;cursor:pointer;}
-.faq-q{font-family:var(--serif);font-size:15px;font-weight:bold;color:var(--black);display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.faq-q .ico{color:var(--green);font-size:20px;transition:transform .2s;flex-shrink:0;}
-.faq-a{font-size:13px;color:var(--gray2);line-height:1.8;margin-top:12px;font-style:italic;display:none;}
+.faq-item{border-bottom:1px solid var(--gray5);padding:18px 0;cursor:pointer;}
+.faq-q{font-size:15px;font-weight:bold;color:var(--black);display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.faq-ico{color:var(--green);font-size:20px;transition:transform .2s;flex-shrink:0;}
+.faq-a{font-size:13px;color:var(--gray2);line-height:1.8;margin-top:10px;font-style:italic;display:none;}
 .faq-item.open .faq-a{display:block;}
-.faq-item.open .ico{transform:rotate(45deg);}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+footer{background:var(--black);padding:36px 18px;border-top:2px solid var(--green);}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;}
+.fbrand{font-size:18px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.fbrand em{color:var(--green3);font-style:normal;}
+.ftag{font-size:12px;color:var(--gray3);line-height:1.8;font-style:italic;}
+.fct{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green3);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray1);}
+.flinks{list-style:none;}
+.flinks li{padding:4px 0;font-size:12px;color:var(--gray3);cursor:pointer;transition:color .2s;}
+.flinks li:hover{color:var(--white);}
+.fbot{border-top:1px solid var(--gray1);padding-top:18px;font-size:11px;color:var(--gray2);}
 
-/* ── FOOTER ── */
-.footer{background:var(--black);padding:40px 20px;border-top:2px solid var(--green);}
-.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:32px;}
-.footer-brand{font-family:var(--serif);font-size:20px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
-.footer-brand em{color:var(--green3);font-style:normal;}
-.footer-tagline{font-size:12px;color:var(--gray3);line-height:1.8;font-style:italic;}
-.footer-col-title{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green3);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--gray1);}
-.footer-links{list-style:none;}
-.footer-links li{padding:4px 0;font-size:12px;color:var(--gray3);cursor:pointer;transition:color .2s;}
-.footer-links li:hover{color:var(--white);}
-.footer-bottom{border-top:1px solid var(--gray1);padding-top:20px;display:flex;flex-direction:column;gap:12px;}
-.footer-copy{font-size:11px;color:var(--gray2);}
-.footer-legal{display:flex;gap:14px;flex-wrap:wrap;}
-.footer-legal a{font-size:11px;color:var(--gray2);text-decoration:underline;cursor:pointer;}
+/* ══ PAGE COMMANDER ══ */
+.order-hero{background:var(--black);padding:24px 18px;border-bottom:2px solid var(--green);}
+.obread{font-size:11px;color:var(--gray3);margin-bottom:6px;}
+.obread span{color:var(--green3);}
+.oh1{font-size:24px;font-weight:bold;color:var(--white);margin-bottom:4px;}
+.osub{font-size:13px;color:var(--gray3);font-style:italic;}
+.order-wrap{display:flex;flex-direction:column;gap:18px;padding:18px;background:var(--off);}
+.oform{background:var(--white);border:1px solid var(--gray5);padding:22px;}
+.type-sel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gray5);margin-bottom:24px;}
+.topt{padding:14px 10px;cursor:pointer;text-align:center;border-right:1px solid var(--gray5);transition:all .2s;}
+.topt:last-child{border-right:none;}
+.topt.sel{background:var(--green);}
+.topt-n{font-size:14px;font-weight:bold;color:var(--black);margin-bottom:2px;}
+.topt.sel .topt-n{color:var(--white);}
+.topt-p{font-size:11px;color:var(--gray3);}
+.topt.sel .topt-p{color:rgba(255,255,255,.8);}
+.fsec{font-size:15px;font-weight:bold;color:var(--black);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--gray5);display:flex;align-items:center;gap:8px;}
+.fdot{width:22px;height:22px;background:var(--green);color:var(--white);font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.pay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+.popt{border:1px solid var(--gray5);padding:12px 6px;text-align:center;cursor:pointer;border-radius:2px;transition:all .2s;}
+.popt.sel{border:2px solid var(--green);background:var(--gl);}
+.picon{font-size:18px;margin-bottom:3px;}
+.pname{font-size:10px;font-weight:bold;color:var(--black);text-transform:uppercase;letter-spacing:.5px;}
+.osum{background:var(--white);border:1px solid var(--gray5);padding:22px;}
+.osum-t{font-size:13px;font-weight:bold;color:var(--black);text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--black);}
+.orow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--gray5);font-size:13px;}
+.orow:last-of-type{border-bottom:none;}
+.olbl{color:var(--gray2);}
+.oval{font-weight:bold;color:var(--black);}
+.ototal{display:flex;justify-content:space-between;padding:12px 0 0;border-top:2px solid var(--black);margin-top:4px;}
+.otl{font-size:16px;font-weight:bold;}
+.otv{font-size:18px;font-weight:bold;color:var(--green);}
+.dinfo{background:var(--gp);border:1px solid var(--gl);padding:14px;margin-top:14px;font-size:12px;color:var(--gray2);line-height:1.8;}
+.dinfo strong{color:var(--green);}
 
-/* ═══ PAGE 2 — COMMANDE ═══ */
-.order-page{background:var(--off);min-height:calc(100vh - 48px);}
-.order-hero{background:var(--black);padding:28px 20px;border-bottom:2px solid var(--green);}
-.order-breadcrumb{font-size:11px;color:var(--gray3);margin-bottom:8px;letter-spacing:.5px;}
-.order-breadcrumb span{color:var(--green3);}
-.order-h1{font-family:var(--serif);font-size:26px;font-weight:bold;color:var(--white);margin-bottom:4px;}
-.order-sub{font-size:13px;color:var(--gray3);font-style:italic;}
-.order-content{display:flex;flex-direction:column;gap:20px;padding:20px;}
-.order-form-box{background:var(--white);border:1px solid var(--gray5);padding:24px;}
-.type-selector{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--gray5);margin-bottom:28px;}
-.type-opt{padding:14px 12px;cursor:pointer;transition:all .2s;border-right:1px solid var(--gray5);text-align:center;}
-.type-opt:last-child{border-right:none;}
-.type-opt.sel{background:var(--green);color:var(--white);}
-.type-opt-name{font-family:var(--serif);font-size:14px;font-weight:bold;color:var(--black);margin-bottom:2px;}
-.type-opt.sel .type-opt-name{color:var(--white);}
-.type-opt-price{font-size:11px;color:var(--gray3);}
-.type-opt.sel .type-opt-price{color:rgba(255,255,255,.8);}
-.form-section-title{font-family:var(--serif);font-size:16px;font-weight:bold;color:var(--black);margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid var(--gray5);display:flex;align-items:center;gap:8px;}
-.form-section-title .step-dot{width:22px;height:22px;background:var(--green);color:var(--white);font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--serif);}
-.form-row{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px;}
-.form-row.duo{grid-template-columns:1fr 1fr;}
-.f-group{display:flex;flex-direction:column;gap:6px;}
-.f-label{font-size:10px;font-weight:bold;color:var(--black);letter-spacing:1px;text-transform:uppercase;}
-.f-input{padding:11px 14px;border:1px solid var(--gray5);background:var(--white);font-family:var(--serif);font-size:14px;color:var(--black);outline:none;transition:border-color .2s;border-radius:2px;width:100%;}
-.f-input:focus{border-color:var(--green);}
-.f-input::placeholder{color:var(--gray4);font-style:italic;}
-.f-select{padding:11px 14px;border:1px solid var(--gray5);background:var(--white);font-family:var(--serif);font-size:14px;color:var(--black);outline:none;border-radius:2px;cursor:pointer;width:100%;}
-.form-divider{height:1px;background:var(--gray5);margin:24px 0;}
-.payment-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
-.pay-opt{border:1px solid var(--gray5);padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;border-radius:2px;}
-.pay-opt.sel{border:2px solid var(--green);background:var(--green-light);}
-.pay-icon{font-size:20px;margin-bottom:4px;}
-.pay-name{font-size:10px;font-weight:bold;color:var(--black);text-transform:uppercase;letter-spacing:.5px;}
-.submit-btn-big{width:100%;margin-top:28px;padding:16px;background:var(--black);color:var(--white);border:none;font-family:var(--serif);font-size:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .25s;border-radius:2px;}
-.submit-btn-big:hover{background:var(--green);}
-.summary-box{position:static;}
-.sum-card{background:var(--white);border:1px solid var(--gray5);padding:24px;margin-bottom:14px;}
-.sum-title{font-family:var(--serif);font-size:14px;font-weight:bold;color:var(--black);letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--black);}
-.sum-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--gray5);font-size:13px;}
-.sum-row:last-child{border-bottom:none;}
-.sum-label{color:var(--gray2);}
-.sum-val{font-weight:bold;color:var(--black);}
-.sum-total-row{display:flex;justify-content:space-between;padding:14px 0 0;margin-top:4px;border-top:2px solid var(--black);}
-.sum-total-label{font-family:var(--serif);font-size:16px;font-weight:bold;color:var(--black);}
-.sum-total-val{font-family:var(--serif);font-size:20px;font-weight:bold;color:var(--green);}
-.delivery-info{background:var(--green-pale);border:1px solid var(--green-light);padding:16px;}
-.delivery-info p{font-size:12px;color:var(--gray2);line-height:1.8;}
-.delivery-info strong{color:var(--green);font-weight:bold;}
+/* ══ PAGE CONNEXION ══ */
+.login-wrap{min-height:calc(100vh - 46px);display:flex;flex-direction:column;}
+.login-l{background:var(--black);padding:36px 20px;}
+.ll-logo{font-size:20px;font-weight:bold;color:var(--white);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;}
+.ll-logo em{color:var(--green3);font-style:normal;}
+.ll-h{font-size:28px;font-weight:bold;color:var(--white);line-height:1.1;margin-bottom:10px;}
+.ll-p{font-size:14px;color:var(--gray3);line-height:1.8;font-style:italic;}
+.login-r{background:var(--white);padding:28px 20px;flex:1;}
+.lt{font-size:22px;font-weight:bold;color:var(--black);margin-bottom:6px;}
+.ls{font-size:13px;color:var(--gray2);font-style:italic;margin-bottom:20px;line-height:1.7;}
+.hint{background:var(--gp);border-left:3px solid var(--green);padding:12px 16px;margin-bottom:20px;font-size:12px;color:var(--gray2);line-height:1.7;font-style:italic;}
+.hint strong{color:var(--green);font-style:normal;}
+.lforgot{text-align:center;margin-top:12px;font-size:13px;color:var(--green);cursor:pointer;text-decoration:underline;font-style:italic;}
+.ldiv{height:1px;background:var(--gray5);margin:22px 0;position:relative;}
+.ldiv span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);padding:0 12px;font-size:11px;color:var(--gray3);font-style:italic;}
+.ldemo{font-size:12px;color:var(--gray3);font-style:italic;text-align:center;line-height:1.6;}
 
-/* ═══ MODAL ═══ */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;align-items:center;justify-content:center;padding:16px;}
-.modal-overlay.open{display:flex;}
-.modal-box{background:var(--white);padding:32px 24px;max-width:440px;width:100%;text-align:center;border-top:4px solid var(--green);animation:reveal .3s ease;}
-.modal-icon{font-size:40px;margin-bottom:14px;}
-.modal-title{font-family:var(--serif);font-size:22px;font-weight:bold;margin-bottom:10px;}
-.modal-text{font-size:13px;color:var(--gray2);line-height:1.8;margin-bottom:20px;font-style:italic;}
-.modal-id{background:var(--black);color:var(--green3);font-family:'Courier New',monospace;font-size:18px;letter-spacing:4px;padding:12px 24px;margin-bottom:10px;display:inline-block;}
-.modal-pwd{background:var(--off);border:1px solid var(--gray5);font-family:'Courier New',monospace;font-size:14px;letter-spacing:2px;padding:10px 20px;margin-bottom:20px;display:inline-block;color:var(--black);}
-.modal-note{font-size:11px;color:var(--gray3);font-style:italic;margin-bottom:24px;}
-.modal-btn{padding:13px 32px;background:var(--green);color:var(--white);border:none;font-family:var(--serif);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;}
+/* ══ PAGE PROFIL ══ */
+.prof-bar{background:var(--black);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--green);}
+.pb2-logo{font-size:12px;font-weight:bold;color:var(--white);letter-spacing:2px;text-transform:uppercase;}
+.pb2-logo em{color:var(--green3);font-style:normal;}
+.pb2-v{font-size:10px;color:var(--green3);display:flex;align-items:center;gap:5px;}
+.pb2-v::before{content:'●';}
+.prof-cover{background:var(--black);height:90px;position:relative;overflow:hidden;}
+.prof-cover::before{content:'LEADWASE · DIGITAL IDENTITY · PROFESSIONAL NETWORK · LEADWASE · DIGITAL IDENTITY ·';position:absolute;bottom:10px;left:0;white-space:nowrap;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.06);animation:tk 20s linear infinite;}
+@keyframes tk{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.prof-cover-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3),var(--green));}
+.prof-main{max-width:600px;margin:0 auto;padding:0 16px 48px;}
+.pav-wrap{position:relative;width:84px;margin-top:-42px;margin-bottom:12px;}
+.pav{width:84px;height:84px;border-radius:50%;background:var(--green);border:4px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;color:var(--white);box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.plan-tag{position:absolute;bottom:2px;right:-4px;background:var(--black);color:var(--green3);font-size:8px;font-weight:bold;letter-spacing:1.5px;padding:3px 7px;text-transform:uppercase;}
+.pname{font-size:22px;font-weight:bold;color:var(--black);margin-bottom:3px;}
+.pjob{font-size:14px;color:var(--gray2);font-style:italic;margin-bottom:2px;}
+.pcomp{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px;}
+.psave{display:block;width:100%;padding:13px;background:var(--black);color:var(--white);border:none;font-family:var(--s);font-size:13px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-bottom:14px;text-align:center;transition:background .2s;}
+.psave:hover{background:var(--green);}
+.ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.ctile{background:var(--white);border:1px solid var(--gray5);padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s;}
+.ctile:hover{border-color:var(--green);}
+.cticon{width:32px;height:32px;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ctl{font-size:9px;color:var(--gray3);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.ctv{font-size:12px;font-weight:bold;color:var(--black);}
+.qr-box{background:var(--white);border:1px solid var(--gray5);padding:18px;text-align:center;margin-bottom:14px;}
+.qr-grid{display:inline-grid;grid-template-columns:repeat(7,11px);gap:2px;padding:10px;background:var(--white);border:1px solid var(--gray5);margin-bottom:8px;}
+.qc{width:11px;height:11px;border-radius:1px;}
+.qr-url{font-size:10px;color:var(--gray3);font-style:italic;}
+.locked{background:var(--white);border:1px solid var(--gray5);padding:18px;margin-bottom:14px;}
+.locked-t{font-size:13px;font-weight:bold;color:var(--gray3);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.litem{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted var(--gray5);font-size:12px;color:var(--gray4);font-style:italic;}
+.litem:last-child{border-bottom:none;}
+.ucta{background:var(--black);padding:22px;position:relative;overflow:hidden;}
+.ucta::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3));}
+.ucta-t{font-size:17px;font-weight:bold;color:var(--white);margin-bottom:6px;}
+.ucta-p{font-size:12px;color:var(--gray3);line-height:1.7;font-style:italic;margin-bottom:14px;}
+.ucta-btns{display:flex;gap:10px;}
+.ub1{flex:1;padding:11px;background:var(--green);color:var(--white);border:none;font-family:var(--s);font-size:12px;font-weight:bold;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.ub1:hover{background:var(--green2);}
+.ub2{flex:1;padding:11px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2);font-family:var(--s);font-size:12px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.ub2:hover{border-color:var(--white);}
 
-/* ═══ PAGE 3 — CONNEXION ═══ */
-.login-page{min-height:calc(100vh - 48px);display:flex;flex-direction:column;}
-.login-left{background:var(--black);padding:40px 24px;display:flex;flex-direction:column;justify-content:center;position:relative;}
-.login-left-logo{font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--white);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;}
-.login-left-logo em{color:var(--green3);font-style:normal;}
-.login-left-h{font-family:var(--serif);font-size:32px;font-weight:bold;color:var(--white);line-height:1.1;margin-bottom:12px;}
-.login-left-p{font-size:14px;color:var(--gray3);line-height:1.8;font-style:italic;}
-.login-right{background:var(--white);padding:32px 24px;flex:1;}
-.login-form-title{font-family:var(--serif);font-size:24px;font-weight:bold;color:var(--black);margin-bottom:6px;}
-.login-form-sub{font-size:13px;color:var(--gray2);font-style:italic;margin-bottom:24px;line-height:1.7;}
-.hint-box{background:var(--green-pale);border-left:3px solid var(--green);padding:14px 16px;margin-bottom:24px;}
-.hint-box p{font-size:12px;color:var(--gray2);line-height:1.7;font-style:italic;}
-.hint-box strong{color:var(--green);font-style:normal;}
-.l-group{margin-bottom:16px;}
-.l-label{display:block;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:var(--black);margin-bottom:7px;}
-.l-input{width:100%;padding:13px 16px;border:1px solid var(--gray5);background:var(--off);font-family:var(--serif);font-size:15px;color:var(--black);outline:none;transition:border-color .2s;border-radius:2px;}
-.l-input:focus{border-color:var(--green);background:var(--white);}
-.l-input::placeholder{color:var(--gray4);font-style:italic;}
-.l-btn{width:100%;margin-top:6px;padding:15px;background:var(--green);color:var(--white);border:none;font-family:var(--serif);font-size:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-radius:2px;}
-.l-btn:hover{background:var(--green2);}
-.l-forgot{text-align:center;margin-top:14px;font-size:13px;color:var(--green);cursor:pointer;text-decoration:underline;font-style:italic;}
-.l-divider{height:1px;background:var(--gray5);margin:24px 0;position:relative;}
-.l-divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--white);padding:0 12px;font-size:11px;color:var(--gray3);font-style:italic;}
-.l-demo-note{font-size:12px;color:var(--gray3);font-style:italic;text-align:center;line-height:1.6;}
+/* Edit profile */
+.edit-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:8000;align-items:center;justify-content:center;padding:16px;}
+.edit-overlay.open{display:flex;}
+.edit-box{background:var(--white);padding:24px 20px;max-width:480px;width:100%;border-top:4px solid var(--green);max-height:90vh;overflow-y:auto;}
+.edit-title{font-size:18px;font-weight:bold;margin-bottom:20px;font-family:var(--s);}
 
-/* ═══ PAGE 4 — PROFIL ═══ */
-.profile-page{background:var(--off);}
-.profile-brand-bar{background:var(--black);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--green);}
-.pb-logo{font-family:var(--serif);font-size:13px;font-weight:bold;color:var(--white);letter-spacing:2px;text-transform:uppercase;}
-.pb-logo em{color:var(--green3);font-style:normal;}
-.pb-verified{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--green3);letter-spacing:.5px;}
-.pb-verified::before{content:'●';}
-.profile-cover{background:var(--black);height:100px;position:relative;overflow:hidden;}
-.profile-cover::before{content:'LEADWASE · DIGITAL IDENTITY · PROFESSIONAL NETWORK · LEADWASE · DIGITAL IDENTITY ·';position:absolute;bottom:10px;left:0;white-space:nowrap;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.06);font-family:var(--serif);animation:ticker 20s linear infinite;}
-@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.profile-cover-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3),var(--green));}
-.profile-main{max-width:600px;margin:0 auto;padding:0 16px 48px;position:relative;}
-.profile-avatar-wrap{position:relative;width:88px;margin-top:-44px;margin-bottom:14px;}
-.profile-avatar{width:88px;height:88px;border-radius:50%;background:var(--green);border:4px solid var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:32px;font-weight:bold;color:var(--white);box-shadow:0 4px 16px rgba(0,0,0,.2);}
-.profile-plan-tag{position:absolute;bottom:2px;right:-4px;background:var(--black);color:var(--green3);font-size:8px;font-weight:bold;letter-spacing:1.5px;padding:3px 7px;text-transform:uppercase;font-family:var(--serif);}
-.profile-name-row{margin-bottom:16px;}
-.profile-name{font-family:var(--serif);font-size:24px;font-weight:bold;color:var(--black);margin-bottom:3px;}
-.profile-job{font-size:14px;color:var(--gray2);font-style:italic;margin-bottom:2px;}
-.profile-company{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.5px;text-transform:uppercase;}
-.profile-save-btn{display:block;width:100%;padding:13px;background:var(--black);color:var(--white);border:none;font-family:var(--serif);font-size:13px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-radius:2px;margin-bottom:14px;text-align:center;}
-.profile-save-btn:hover{background:var(--green);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
-.c-tile{background:var(--white);border:1px solid var(--gray5);padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s;}
-.c-tile:hover{border-color:var(--green);}
-.c-tile-icon{width:34px;height:34px;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
-.c-tile-label{font-size:9px;color:var(--gray3);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
-.c-tile-val{font-size:12px;font-weight:bold;color:var(--black);font-family:var(--serif);}
-.qr-box{background:var(--white);border:1px solid var(--gray5);padding:20px;text-align:center;margin-bottom:14px;}
-.qr-visual{display:inline-grid;grid-template-columns:repeat(7,12px);gap:2px;padding:12px;background:var(--white);border:1px solid var(--gray5);margin-bottom:8px;}
-.qc{width:12px;height:12px;border-radius:1px;}
-.qr-url{font-size:10px;color:var(--gray3);font-style:italic;letter-spacing:.5px;}
-.locked-features{background:var(--white);border:1px solid var(--gray5);padding:20px;margin-bottom:14px;}
-.locked-title{font-family:var(--serif);font-size:13px;font-weight:bold;color:var(--gray3);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-.locked-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dotted var(--gray5);font-size:12px;color:var(--gray4);font-style:italic;}
-.locked-item:last-child{border-bottom:none;}
-.lock-icon{color:var(--gray4);}
-.upgrade-cta{background:var(--black);padding:24px;position:relative;overflow:hidden;}
-.upgrade-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green3));}
-.upgrade-cta-title{font-family:var(--serif);font-size:18px;font-weight:bold;color:var(--white);margin-bottom:6px;}
-.upgrade-cta-text{font-size:12px;color:var(--gray3);line-height:1.7;font-style:italic;margin-bottom:16px;}
-.upgrade-cta-btns{display:flex;gap:10px;}
-.ucta-pro{flex:1;padding:12px;background:var(--green);color:var(--white);border:none;font-family:var(--serif);font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;}
-.ucta-pro:hover{background:var(--green2);}
-.ucta-biz{flex:1;padding:12px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2);font-family:var(--serif);font-size:12px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
-.ucta-biz:hover{border-color:var(--white);}
-
-/* ═══ PAGE 5 — OFFRES ═══ */
-.offers-page{background:var(--off);}
-.offers-hero{background:var(--black);padding:48px 20px;text-align:center;border-bottom:2px solid var(--green);position:relative;overflow:hidden;}
-.offers-hero::before{content:'PRO · BUSINESS · FREE · PRO · BUSINESS · FREE ·';position:absolute;top:14px;left:0;white-space:nowrap;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.04);animation:ticker 25s linear infinite;}
-.offers-h1{font-family:var(--serif);font-size:clamp(30px,8vw,60px);font-weight:bold;color:var(--white);margin-bottom:12px;letter-spacing:-1px;}
-.offers-h1 em{color:var(--green3);font-style:italic;}
-.offers-sub{font-size:14px;color:var(--gray3);font-style:italic;max-width:400px;margin:0 auto;line-height:1.8;}
-.offers-grid{display:flex;flex-direction:column;gap:0;padding:0 16px 60px;margin-top:32px;}
-.offer-col{background:var(--white);border:1px solid var(--gray5);border-bottom:none;padding:32px 24px;position:relative;}
-.offer-col:last-child{border-bottom:1px solid var(--gray5);}
-.offer-col.pro-col{background:var(--black);border:2px solid var(--green);border-radius:2px;margin:0 -2px;z-index:2;box-shadow:0 8px 32px rgba(0,0,0,.2);}
-.offer-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--white);font-size:9px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:5px 18px;white-space:nowrap;}
-.o-plan{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray3);margin-bottom:8px;font-weight:bold;}
-.pro-col .o-plan{color:var(--green3);}
-.o-price{font-family:var(--serif);font-size:36px;font-weight:bold;color:var(--black);margin-bottom:4px;line-height:1;}
-.pro-col .o-price{color:var(--white);}
-.o-price span{font-size:13px;font-weight:normal;color:var(--gray3);}
-.o-desc{font-size:12px;color:var(--gray2);font-style:italic;margin-bottom:20px;line-height:1.6;}
-.pro-col .o-desc{color:var(--gray4);}
-.o-features{list-style:none;margin-bottom:24px;border-top:1px solid var(--gray5);padding-top:16px;}
-.pro-col .o-features{border-top-color:rgba(255,255,255,.1);}
-.o-features li{font-size:12px;color:var(--gray2);padding:6px 0;border-bottom:1px dotted var(--gray5);display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
-.o-features li:last-child{border-bottom:none;}
-.pro-col .o-features li{color:var(--gray4);border-bottom-color:rgba(255,255,255,.06);}
+/* ══ PAGE OFFRES ══ */
+.offers-hero{background:var(--black);padding:48px 18px;text-align:center;border-bottom:2px solid var(--green);}
+.oh1b{font-size:clamp(28px,8vw,56px);font-weight:bold;color:var(--white);margin-bottom:10px;letter-spacing:-1px;}
+.oh1b em{color:var(--green3);font-style:italic;}
+.osub2{font-size:14px;color:var(--gray3);font-style:italic;max-width:380px;margin:0 auto;line-height:1.8;}
+.offers-grid{display:flex;flex-direction:column;gap:0;padding:0 16px 48px;margin-top:28px;}
+.ocol{background:var(--white);border:1px solid var(--gray5);border-bottom:none;padding:28px 20px;position:relative;}
+.ocol:last-child{border-bottom:1px solid var(--gray5);}
+.ocol.pro{background:var(--black);border:2px solid var(--green);z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.obadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--white);font-size:9px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;white-space:nowrap;}
+.oplan{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray3);margin-bottom:8px;font-weight:bold;}
+.pro .oplan{color:var(--green3);}
+.oprice{font-size:34px;font-weight:bold;color:var(--black);margin-bottom:4px;line-height:1;}
+.pro .oprice{color:var(--white);}
+.oprice span{font-size:13px;font-weight:normal;color:var(--gray3);}
+.odesc{font-size:12px;color:var(--gray2);font-style:italic;margin-bottom:18px;line-height:1.6;}
+.pro .odesc{color:var(--gray4);}
+.ofeats{list-style:none;margin-bottom:22px;border-top:1px solid var(--gray5);padding-top:14px;}
+.pro .ofeats{border-top-color:rgba(255,255,255,.1);}
+.ofeats li{font-size:12px;color:var(--gray2);padding:5px 0;border-bottom:1px dotted var(--gray5);display:flex;align-items:flex-start;gap:7px;line-height:1.4;}
+.ofeats li:last-child{border-bottom:none;}
+.pro .ofeats li{color:var(--gray4);border-bottom-color:rgba(255,255,255,.06);}
 .ck{color:var(--green2);font-weight:bold;flex-shrink:0;font-size:13px;}
 .cx{color:var(--gray5);flex-shrink:0;font-size:13px;}
-.pro-col .cx{color:var(--gray1);}
-.o-btn{width:100%;padding:13px;border-radius:2px;font-family:var(--serif);font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border:none;}
-.o-btn.outline{background:transparent;border:1px solid var(--gray5);color:var(--gray2);}
-.o-btn.outline:hover{border-color:var(--black);color:var(--black);}
-.o-btn.filled{background:var(--green);color:var(--white);}
-.o-btn.filled:hover{background:var(--green2);}
-.o-btn.dark{background:var(--white);color:var(--black);}
-.o-btn.dark:hover{background:var(--off);}
-.compare-section{background:var(--white);padding:48px 16px;border-top:1px solid var(--gray5);}
-.compare-title{font-family:var(--serif);font-size:24px;font-weight:bold;color:var(--black);margin-bottom:24px;text-align:center;}
-.compare-table{width:100%;border-collapse:collapse;font-size:11px;}
-.compare-table th{font-family:var(--serif);font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:12px 8px;border-bottom:2px solid var(--black);text-align:center;}
-.compare-table th:first-child{text-align:left;}
-.compare-table th.th-pro{color:var(--green);}
-.compare-table td{padding:10px 8px;border-bottom:1px solid var(--gray5);font-size:11px;color:var(--gray2);text-align:center;}
-.compare-table td:first-child{text-align:left;font-style:italic;}
-.compare-table tr:hover td{background:var(--green-pale);}
-.t-check{color:var(--green2);font-size:14px;font-weight:bold;}
-.t-cross{color:var(--gray5);font-size:14px;}
+.pro .cx{color:var(--gray1);}
+.obtn{width:100%;padding:13px;border-radius:2px;font-family:var(--s);font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;}
+.obtn.out{background:transparent;border:1px solid var(--gray5);color:var(--gray2);}
+.obtn.out:hover{border-color:var(--black);color:var(--black);}
+.obtn.fill{background:var(--green);color:var(--white);}
+.obtn.fill:hover{background:var(--green2);}
+.obtn.dk{background:var(--white);color:var(--black);}
+.obtn.dk:hover{background:var(--off);}
+.compare{background:var(--white);padding:40px 16px;border-top:1px solid var(--gray5);}
+.compare h3{font-size:22px;font-weight:bold;color:var(--black);margin-bottom:20px;text-align:center;}
+.ctable{width:100%;border-collapse:collapse;overflow-x:auto;display:block;}
+.ctable th{font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:12px 8px;border-bottom:2px solid var(--black);text-align:center;white-space:nowrap;}
+.ctable th:first-child{text-align:left;}
+.ctable th.pro-h{color:var(--green);}
+.ctable td{padding:10px 8px;border-bottom:1px solid var(--gray5);font-size:11px;color:var(--gray2);text-align:center;}
+.ctable td:first-child{text-align:left;font-style:italic;}
+.ctable tr:hover td{background:var(--gp);}
+.tck{color:var(--green2);font-size:14px;font-weight:bold;}
+.tcx{color:var(--gray5);font-size:14px;}
 
-/* ═══ PAGE 6 — ADMIN ═══ */
-.admin-page{background:var(--off);min-height:calc(100vh - 48px);}
-.admin-layout{display:flex;flex-direction:column;}
-.admin-sidebar{display:none;}
-.admin-mobile-tabs{background:var(--black);display:flex;overflow-x:auto;border-bottom:1px solid var(--gray1);scrollbar-width:none;}
-.admin-mobile-tabs::-webkit-scrollbar{display:none;}
-.admin-tab{padding:12px 16px;font-family:var(--serif);font-size:11px;color:var(--gray3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;}
-.admin-tab:hover{color:var(--white);}
-.admin-tab.active{color:var(--green3);border-bottom-color:var(--green3);}
-.admin-content{padding:20px;}
-.admin-header{display:flex;flex-direction:column;gap:4px;margin-bottom:20px;}
-.admin-h1{font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--black);}
-.admin-date{font-size:11px;color:var(--gray3);font-style:italic;}
-.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
-.kpi-card{background:var(--white);border:1px solid var(--gray5);padding:18px;border-top:3px solid transparent;}
-.kpi-card.green{border-top-color:var(--green);}
-.kpi-card.black{border-top-color:var(--black);}
-.kpi-card.gold{border-top-color:var(--gold);}
-.kpi-card.red{border-top-color:var(--red);}
-.kpi-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);margin-bottom:6px;}
-.kpi-num{font-family:var(--serif);font-size:28px;font-weight:bold;color:var(--black);line-height:1;margin-bottom:4px;}
-.kpi-trend{font-size:10px;color:var(--green);font-style:italic;}
-.kpi-trend.down{color:var(--red);}
-.admin-grid{display:flex;flex-direction:column;gap:16px;}
-.admin-card{background:var(--white);border:1px solid var(--gray5);}
-.admin-card-header{padding:14px 18px;border-bottom:1px solid var(--gray5);display:flex;align-items:center;justify-content:space-between;}
-.admin-card-title{font-family:var(--serif);font-size:14px;font-weight:bold;color:var(--black);}
-.admin-card-action{font-size:11px;color:var(--green);cursor:pointer;text-decoration:underline;font-style:italic;}
-.orders-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.orders-table{width:100%;border-collapse:collapse;min-width:500px;}
-.orders-table th{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);padding:10px 12px;border-bottom:1px solid var(--gray5);text-align:left;background:var(--off);white-space:nowrap;}
-.orders-table td{padding:10px 12px;border-bottom:1px solid var(--gray5);font-size:12px;color:var(--gray2);white-space:nowrap;}
-.orders-table tr:last-child td{border-bottom:none;}
-.orders-table tr:hover td{background:var(--green-pale);}
-.status-pill{display:inline-block;padding:3px 8px;border-radius:2px;font-size:9px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;}
-.status-new{background:rgba(201,168,76,.15);color:var(--gold);}
-.status-processing{background:rgba(26,122,60,.12);color:var(--green);}
-.status-delivered{background:var(--green-light);color:var(--green2);}
-.admin-action-btn{padding:4px 10px;border:1px solid var(--gray5);background:var(--white);font-family:var(--serif);font-size:10px;cursor:pointer;border-radius:2px;color:var(--black);transition:all .2s;}
-.admin-action-btn:hover{background:var(--green);color:var(--white);border-color:var(--green);}
-.gen-form-box{padding:20px;}
-.gen-info{font-size:12px;color:var(--gray2);font-style:italic;margin-bottom:16px;line-height:1.7;background:var(--green-pale);padding:12px;border-left:2px solid var(--green);}
-.gen-row{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px;}
-.gen-row.duo{grid-template-columns:1fr 1fr;}
-.gen-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);margin-bottom:4px;font-weight:bold;}
-.gen-input{width:100%;padding:10px 12px;border:1px solid var(--gray5);font-family:var(--serif);font-size:13px;background:var(--white);color:var(--black);outline:none;border-radius:2px;}
-.gen-input:focus{border-color:var(--green);}
-.gen-btn{padding:11px 20px;background:var(--black);color:var(--white);border:none;font-family:var(--serif);font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;border-radius:2px;margin-top:6px;}
-.gen-btn:hover{background:var(--green);}
-.gen-output{margin-top:14px;padding:14px;background:var(--black);display:none;}
-.gen-output.show{display:block;}
-.gen-output-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray3);margin-bottom:6px;}
-.gen-output-id{font-family:'Courier New',monospace;font-size:16px;color:var(--green3);letter-spacing:3px;margin-bottom:4px;}
-.gen-output-pwd{font-family:'Courier New',monospace;font-size:13px;color:var(--gray4);letter-spacing:2px;}
+/* ══ PAGE ADMIN ══ */
+.admin-wrap{display:flex;flex-direction:column;}
+.admin-tabs{background:var(--black);display:flex;overflow-x:auto;border-bottom:1px solid var(--gray1);scrollbar-width:none;}
+.admin-tabs::-webkit-scrollbar{display:none;}
+.atab{padding:12px 16px;font-family:var(--s);font-size:11px;color:var(--gray3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;}
+.atab:hover{color:var(--white);}
+.atab.active{color:var(--green3);border-bottom-color:var(--green3);}
+.admin-content{padding:18px;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.aheader{display:flex;flex-direction:column;gap:4px;margin-bottom:18px;}
+.ah1{font-size:20px;font-weight:bold;color:var(--black);}
+.adate{font-size:11px;color:var(--gray3);font-style:italic;}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.kpi{background:var(--white);border:1px solid var(--gray5);padding:16px;border-top:3px solid transparent;}
+.kpi.g{border-top-color:var(--green);}
+.kpi.b{border-top-color:var(--black);}
+.kpi.go{border-top-color:var(--gold);}
+.kpi.r{border-top-color:var(--red);}
+.klbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);margin-bottom:5px;}
+.knum{font-size:26px;font-weight:bold;color:var(--black);line-height:1;margin-bottom:3px;}
+.ktrend{font-size:10px;color:var(--green);font-style:italic;}
+.ktrend.dn{color:var(--red);}
+.acard{background:var(--white);border:1px solid var(--gray5);margin-bottom:16px;}
+.acard-h{padding:14px 16px;border-bottom:1px solid var(--gray5);display:flex;align-items:center;justify-content:space-between;}
+.acard-t{font-size:14px;font-weight:bold;color:var(--black);}
+.acard-a{font-size:11px;color:var(--green);cursor:pointer;text-decoration:underline;font-style:italic;}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.otable{width:100%;border-collapse:collapse;min-width:480px;}
+.otable th{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray3);padding:10px 12px;border-bottom:1px solid var(--gray5);text-align:left;background:var(--off);white-space:nowrap;}
+.otable td{padding:10px 12px;border-bottom:1px solid var(--gray5);font-size:12px;color:var(--gray2);white-space:nowrap;}
+.otable tr:last-child td{border-bottom:none;}
+.otable tr:hover td{background:var(--gp);}
+.spill{display:inline-block;padding:3px 8px;border-radius:2px;font-size:9px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;}
+.s-new{background:rgba(201,168,76,.15);color:var(--gold);}
+.s-proc{background:rgba(26,122,60,.12);color:var(--green);}
+.s-del{background:var(--gl);color:var(--green2);}
+.aabtn{padding:4px 10px;border:1px solid var(--gray5);background:var(--white);font-family:var(--s);font-size:10px;cursor:pointer;border-radius:2px;color:var(--black);transition:all .2s;}
+.aabtn:hover{background:var(--green);color:var(--white);border-color:var(--green);}
+.gen-box{padding:18px;}
+.gen-info{font-size:12px;color:var(--gray2);font-style:italic;margin-bottom:14px;line-height:1.7;background:var(--gp);padding:12px;border-left:2px solid var(--green);}
+.gout{margin-top:14px;padding:14px;background:var(--black);display:none;}
+.gout.show{display:block;}
+.gol{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray3);margin-bottom:5px;}
+.goid{font-family:'Courier New',monospace;font-size:16px;color:var(--green3);letter-spacing:3px;margin-bottom:4px;}
+.gopwd{font-family:'Courier New',monospace;font-size:13px;color:var(--gray4);letter-spacing:2px;}
+.sub-info{display:flex;flex-direction:column;gap:0;}
+.sub-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--gray5);}
+.sub-row:last-child{border-bottom:none;}
+.sub-plan{font-weight:bold;font-size:14px;}
+.sub-price{font-size:11px;color:var(--gray3);}
+.sub-count{font-size:22px;font-weight:bold;}
+.sub-count.g{color:var(--green);}
 
-/* ── DESKTOP OVERRIDES ── */
+/* RESPONSIVE DESKTOP */
 @media(min-width:768px){
-  .proto-bar{padding:0 24px;height:52px;}
-  .proto-logo{font-size:18px;}
-  .pnav-btn{font-size:12px;padding:6px 14px;}
+  .pb{padding:0 22px;height:52px;}
+  .pb-logo{font-size:17px;}
+  .pn{font-size:12px;padding:6px 14px;}
   .page{padding-top:52px;}
-  .main-nav{padding:0 48px;height:64px;}
-  .nav-items .nav-item:not(:last-child){display:block;}
-  .hero{flex-direction:row;min-height:calc(100vh - 116px);}
-  .hero-left{flex:1;padding:80px 56px;}
-  .hero-right{display:flex;flex:1;background:var(--off);align-items:center;justify-content:center;padding:60px 48px;position:relative;}
-  .hero-right::after{content:'LEADWASE';position:absolute;bottom:30px;right:30px;font-size:11px;letter-spacing:4px;color:var(--gray5);font-family:var(--serif);}
-  .stats-bar{padding:20px 56px;grid-template-columns:repeat(3,1fr);}
-  .stat-n{font-size:32px;}
-  .stat-l{font-size:11px;}
-  .sec-white,.sec-black,.sec-off{padding:96px 56px;}
-  .products-grid{grid-template-columns:1fr 1fr;max-width:880px;}
-  .steps-row{grid-template-columns:repeat(3,1fr);}
-  .step-block{border-right:1px solid rgba(255,255,255,.08);border-bottom:none;}
-  .step-block:last-child{border-right:none;}
-  .testi-grid{grid-template-columns:repeat(3,1fr);}
-  .faq-list{max-width:720px;margin:0 auto;}
-  .footer{padding:56px;}
-  .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;}
-  .footer-bottom{flex-direction:row;}
-  .order-content{display:grid;grid-template-columns:1fr 360px;gap:32px;padding:40px 56px;max-width:1200px;}
-  .summary-box{position:sticky;top:116px;}
-  .form-row{grid-template-columns:1fr 1fr;}
-  .order-form-box{padding:48px;}
-  .login-page{flex-direction:row;}
-  .login-left{flex:1;padding:80px 64px;}
-  .login-right{padding:80px 64px;}
-  .offers-grid{flex-direction:row;max-width:1000px;margin:48px auto 0;padding:0 32px 80px;}
-  .offer-col{flex:1;border-bottom:1px solid var(--gray5);border-right:none;}
-  .offer-col:last-child{border-right:1px solid var(--gray5);}
-  .offer-col.pro-col{margin:0;transform:translateY(-12px);}
-  .compare-section{padding:80px 56px;}
-  .compare-table{font-size:13px;}
-  .compare-table th{font-size:13px;padding:16px 20px;}
-  .compare-table td{padding:12px 20px;font-size:13px;}
-  .admin-layout{flex-direction:row;}
-  .admin-sidebar{display:flex;flex-direction:column;width:220px;background:var(--black);border-right:1px solid var(--gray1);flex-shrink:0;}
-  .admin-mobile-tabs{display:none;}
-  .admin-content{padding:32px;}
-  .kpi-row{grid-template-columns:repeat(4,1fr);}
-  .admin-grid{display:grid;grid-template-columns:1fr 1fr;}
-  .gen-row{grid-template-columns:1fr 1fr;}
+  .tnav{padding:0 48px;height:64px;}
+  .tlinks .tlink:not(:last-child){display:block;}
+  .sec{padding:80px 48px;}
+  .hero{padding:72px 56px;}
+  .stats{padding:20px 56px;}
+  .stat-n{font-size:30px;}
+  .card-grid{grid-template-columns:1fr 1fr;max-width:800px;}
+  .steps{grid-template-columns:repeat(3,1fr);}
+  .step{border-right:1px solid rgba(255,255,255,.08);border-bottom:none;}
+  .step:last-child{border-right:none;}
+  .testis{grid-template-columns:repeat(3,1fr);}
+  .faq-list{max-width:700px;margin:0 auto;}
+  .ft-grid{grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+  .order-wrap{flex-direction:row;align-items:flex-start;padding:32px 48px;max-width:1100px;}
+  .oform{flex:1;}
+  .osum{width:320px;position:sticky;top:116px;}
+  .frow{grid-template-columns:1fr 1fr;}
+  .login-wrap{flex-direction:row;}
+  .login-l{flex:1;padding:64px 52px;}
+  .login-r{padding:64px 52px;}
+  .offers-grid{flex-direction:row;max-width:900px;margin:40px auto 0;padding:0 24px 60px;}
+  .ocol{flex:1;border-bottom:1px solid var(--gray5);border-right:none;}
+  .ocol:last-child{border-right:1px solid var(--gray5);}
+  .ocol.pro{margin:0;transform:translateY(-10px);}
+  .compare{padding:60px 48px;}
+  .ctable{display:table;}
+  .ctable th,.ctable td{padding:12px 16px;font-size:12px;}
+  .admin-tabs{display:none;}
+  .admin-wrap{flex-direction:row;}
+  .admin-sidebar{display:flex!important;flex-direction:column;width:210px;background:var(--black);border-right:1px solid var(--gray1);flex-shrink:0;}
+  .admin-content{padding:28px;flex:1;}
+  .kpis{grid-template-columns:repeat(4,1fr);}
+  .frow.admin{grid-template-columns:1fr 1fr;}
 }
+.admin-sidebar{display:none;}
 </style>
 </head>
 <body>
 
 <!-- PROTO BAR -->
-<div class="proto-bar">
-  <div class="proto-logo">Lead<em>Wase</em></div>
-  <div class="proto-nav">
-    <button class="pnav-btn active" onclick="goPage('home',this)">Accueil</button>
-    <button class="pnav-btn"        onclick="goPage('order',this)">Commander</button>
-    <button class="pnav-btn"        onclick="goPage('login',this)">Connexion</button>
-    <button class="pnav-btn"        onclick="goPage('profile',this)">Profil</button>
-    <button class="pnav-btn"        onclick="goPage('offers',this)">Offres</button>
-    <button class="pnav-btn"        onclick="goPage('admin',this)">Admin</button>
+<div class="pb">
+  <div class="pb-logo">Lead<em>Wase</em></div>
+  <div class="pb-nav">
+    <button class="pn active" onclick="goPage('home',this)">Accueil</button>
+    <button class="pn" onclick="goPage('order',this)">Commander</button>
+    <button class="pn" onclick="goPage('login',this)">Connexion</button>
+    <button class="pn" id="pn-profile" onclick="goPage('profile',this)">Profil</button>
+    <button class="pn" onclick="goPage('offers',this)">Offres</button>
+    <button class="pn" onclick="goPage('admin',this)">Admin</button>
   </div>
 </div>
 
-<!-- ══════════ PAGE 1 — ACCUEIL ══════════ -->
+<!-- ══════════════════════════════
+     PAGE ACCUEIL
+══════════════════════════════ -->
 <div id="page-home" class="page active">
-  <nav class="main-nav">
-    <div class="nav-logo">Lead<em>Wase</em></div>
-    <div class="nav-items">
-      <span class="nav-item">Nos Cartes</span>
-      <span class="nav-item">Comment ça marche</span>
-      <span class="nav-item">Tarifs</span>
-      <span class="nav-item" onclick="goPage('login',document.querySelectorAll('.pnav-btn')[2])">Connexion</span>
-      <button class="nav-cta" onclick="goPage('order',document.querySelectorAll('.pnav-btn')[1])">Commander</button>
+  <nav class="tnav">
+    <div class="tlogo">Lead<em>Wase</em></div>
+    <div class="tlinks">
+      <span class="tlink" onclick="scrollTo(0,0)">Nos Cartes</span>
+      <span class="tlink">Tarifs</span>
+      <span class="tlink" onclick="goPage('login',document.querySelectorAll('.pn')[2])">Connexion</span>
+      <button class="tbtn" onclick="goPage('order',document.querySelectorAll('.pn')[1])">Commander</button>
     </div>
   </nav>
 
   <div class="hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow">Carte de visite digitale professionnelle</div>
-      <h1 class="hero-h1">Votre identité.<br><em class="hl">Digitale.</em><br>Puissante.</h1>
-      <p class="hero-p">Commandez votre carte LeadWase, recevez vos identifiants et activez votre profil digital en quelques minutes.</p>
-      <div class="hero-actions">
-        <button class="btn-green" onclick="goPage('order',document.querySelectorAll('.pnav-btn')[1])">Commander — 2 500 FCFA</button>
-        <button class="btn-outline-white" onclick="goPage('profile',document.querySelectorAll('.pnav-btn')[3])">Voir un profil</button>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div style="position:relative;width:340px;height:200px;">
-        <div style="position:absolute;background:var(--white);border:1px solid var(--gray5);box-shadow:0 20px 40px rgba(0,0,0,.1);width:280px;padding:24px;top:10px;right:10px;opacity:.7;transform:rotate(4deg);">
-          <div style="width:20px;height:3px;background:var(--green);margin-bottom:14px;"></div>
-          <div style="font-family:var(--serif);font-size:14px;font-weight:bold;color:var(--black);">AMANI Consulting</div>
-          <div style="font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--gray3);margin-bottom:14px;">ENTERPRISE · B2B</div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="font-size:10px;color:var(--gray3);font-family:'Courier New',monospace;letter-spacing:1px;">LW-10482</span>
-            <span style="font-family:var(--serif);font-size:11px;font-weight:bold;color:var(--green);letter-spacing:1px;text-transform:uppercase;">LeadWase</span>
-          </div>
-        </div>
-        <div style="position:absolute;background:var(--black);box-shadow:0 40px 80px rgba(0,0,0,.25);width:300px;padding:28px;top:30px;left:0;z-index:2;">
-          <div style="width:24px;height:3px;background:var(--green3);margin-bottom:18px;"></div>
-          <div style="font-family:var(--serif);font-size:17px;font-weight:bold;color:var(--white);">Kofi Mensah</div>
-          <div style="font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--gray3);margin-bottom:16px;">DIRECTEUR COMMERCIAL</div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="font-size:10px;color:var(--gray2);font-family:'Courier New',monospace;letter-spacing:1.5px;">LW-48291</span>
-            <span style="font-family:var(--serif);font-size:11px;font-weight:bold;color:var(--green3);letter-spacing:1px;text-transform:uppercase;">LeadWase</span>
-          </div>
-        </div>
-      </div>
+    <div class="hero-ey">Carte de visite digitale professionnelle</div>
+    <h1 class="hero-h1">Votre identité.<br><em>Digitale.</em><br>Puissante.</h1>
+    <p class="hero-p">Commandez votre carte LeadWase, recevez vos identifiants et activez votre profil digital en quelques minutes.</p>
+    <div class="hero-btns">
+      <button class="btn-g" onclick="goPage('order',document.querySelectorAll('.pn')[1])">Commander — 2 500 FCFA</button>
+      <button class="btn-o" onclick="goPage('profile',document.querySelectorAll('.pn')[3])">Voir un profil</button>
     </div>
   </div>
 
-  <div class="stats-bar">
-    <div class="stat-block"><span class="stat-n">2<em>K+</em></span><span class="stat-l">Professionnels actifs</span></div>
-    <div class="stat-block"><span class="stat-n">98<em>%</em></span><span class="stat-l">Satisfaction</span></div>
-    <div class="stat-block"><span class="stat-n">48<em>h</em></span><span class="stat-l">Livraison express</span></div>
+  <div class="stats">
+    <div class="stat"><span class="stat-n">2<em>K+</em></span><span class="stat-l">Actifs</span></div>
+    <div class="stat"><span class="stat-n">98<em>%</em></span><span class="stat-l">Satisfaction</span></div>
+    <div class="stat"><span class="stat-n">48<em>h</em></span><span class="stat-l">Livraison</span></div>
   </div>
 
-  <div class="sec-white">
-    <div class="sec-eyebrow">Nos cartes</div>
-    <div class="sec-h2">Choisissez votre carte</div>
-    <p class="sec-sub">Deux formats adaptés à vos besoins, livrés avec vos accès à la plateforme.</p>
-    <div class="products-grid">
-      <div class="product-card featured">
-        <div class="featured-badge">Populaire</div>
-        <div class="p-type">Carte Classique</div>
-        <div class="p-name">Carte Individuelle</div>
-        <p class="p-desc">Pour les professionnels indépendants et freelances.</p>
-        <div class="p-price">2 500 <span>FCFA</span></div>
-        <ul class="p-features">
+  <div class="sec sec-w">
+    <div class="ey">Nos cartes</div>
+    <div class="h2">Choisissez votre carte</div>
+    <p class="sub">Deux formats adaptés à vos besoins, livrés avec vos accès à la plateforme.</p>
+    <div class="card-grid">
+      <div class="card feat">
+        <div class="cbadge">Populaire</div>
+        <div class="ctype">Carte Classique</div>
+        <div class="cname">Carte Individuelle</div>
+        <p class="cdesc">Pour les professionnels indépendants et freelances.</p>
+        <div class="cprice">2 500 <span>FCFA</span></div>
+        <ul class="cfeats">
           <li>Profil digital personnalisé</li>
           <li>QR Code unique inclus</li>
           <li>Identifiant + mot de passe</li>
           <li>Fonctionnalités Free incluses</li>
           <li>Livraison sous 48h</li>
         </ul>
-        <button class="btn-green" style="width:100%;" onclick="goPage('order',document.querySelectorAll('.pnav-btn')[1])">Commander maintenant</button>
+        <button class="btn-g" style="width:100%;" onclick="goPage('order',document.querySelectorAll('.pn')[1])">Commander maintenant</button>
       </div>
-      <div class="product-card">
-        <div class="p-type">Carte B2B</div>
-        <div class="p-name">Carte Entreprise</div>
-        <p class="p-desc">Pour les équipes et entreprises. Design entièrement personnalisé.</p>
-        <div class="p-price" style="font-size:26px;margin-top:10px;">Sur <span style="font-size:14px;">devis</span></div>
-        <ul class="p-features">
+      <div class="card">
+        <div class="ctype">Carte B2B</div>
+        <div class="cname">Carte Entreprise</div>
+        <p class="cdesc">Pour les équipes et entreprises. Design personnalisé.</p>
+        <div class="cprice" style="font-size:24px;margin-top:10px;">Sur <span>devis</span></div>
+        <ul class="cfeats">
           <li>Design 100% personnalisé</li>
           <li>Commande en volume</li>
           <li>Gestion multi-profils</li>
-          <li>CRM et export CSV inclus</li>
+          <li>CRM et export CSV</li>
           <li>Support dédié</li>
         </ul>
-        <button style="width:100%;padding:13px;background:transparent;border:1px solid var(--gray5);font-family:var(--serif);font-size:13px;cursor:pointer;border-radius:2px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--gray5)'">Demander un devis</button>
+        <button style="width:100%;padding:12px;background:transparent;border:1px solid var(--gray5);font-family:var(--s);font-size:13px;cursor:pointer;border-radius:2px;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--gray5)'" onclick="selectOrderType('b2b');goPage('order',document.querySelectorAll('.pn')[1])">Demander un devis</button>
       </div>
     </div>
   </div>
 
-  <div class="sec-black">
-    <div style="text-align:center;margin-bottom:40px;">
-      <div class="sec-eyebrow" style="justify-content:center;">Simple & Rapide</div>
-      <div class="sec-h2">Comment ça marche ?</div>
-    </div>
-    <div class="steps-row">
-      <div class="step-block"><div class="step-number">01</div><div class="step-icon">🛒</div><div class="step-title">Commandez votre carte</div><p class="step-desc">Choisissez votre type de carte et remplissez le formulaire. Paiement sécurisé via Mobile Money ou carte bancaire.</p></div>
-      <div class="step-block"><div class="step-number">02</div><div class="step-icon">📬</div><div class="step-title">Recevez votre carte</div><p class="step-desc">Livraison sous 48h. Votre carte physique est accompagnée de votre identifiant unique et mot de passe de connexion.</p></div>
-      <div class="step-block"><div class="step-number">03</div><div class="step-icon">✨</div><div class="step-title">Activez votre profil</div><p class="step-desc">Connectez-vous avec vos credentials, personnalisez votre profil et partagez votre QR code.</p></div>
-    </div>
-  </div>
-
-  <div class="sec-off">
-    <div class="sec-eyebrow">Ils nous font confiance</div>
-    <div class="sec-h2">Ce que disent nos clients</div>
-    <p class="sec-sub" style="margin-bottom:32px;">Des professionnels de toute l'Afrique de l'Ouest font confiance à LeadWase.</p>
-    <div class="testi-grid">
-      <div class="testi-card"><div class="testi-quote">« LeadWase a transformé ma manière de réseauter. Mon profil digital est devenu mon meilleur outil commercial. »</div><div class="testi-author">Ama Serwaa</div><div class="testi-role">Consultante en stratégie, Accra</div></div>
-      <div class="testi-card"><div class="testi-quote">« La livraison en 48h et l'activation immédiate du profil ont vraiment impressionné toute mon équipe. »</div><div class="testi-author">Boubacar Diallo</div><div class="testi-role">Directeur Général, Dakar</div></div>
-      <div class="testi-card"><div class="testi-quote">« Depuis que je suis passé à l'offre Business, le CRM intégré m'a permis de conclure plus de deals. »</div><div class="testi-author">Fatou Camara</div><div class="testi-role">Entrepreneur, Abidjan</div></div>
-    </div>
-  </div>
-
-  <div class="sec-white">
+  <div class="sec sec-b">
     <div style="text-align:center;margin-bottom:36px;">
-      <div class="sec-eyebrow" style="justify-content:center;">FAQ</div>
-      <div class="sec-h2">Questions fréquentes</div>
+      <div class="ey" style="justify-content:center;">Simple & Rapide</div>
+      <div class="h2">Comment ça marche ?</div>
     </div>
-    <div class="faq-list">
-      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Que contient la livraison ?<span class="ico">+</span></div><div class="faq-a">Vous recevez votre carte physique LeadWase ainsi qu'un document indiquant votre identifiant unique (ex : LW-XXXXX) et votre mot de passe.</div></div>
-      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Puis-je changer d'offre ?<span class="ico">+</span></div><div class="faq-a">Oui, vous pouvez passer de Free à Pro ou Business à tout moment depuis votre profil. L'accès est immédiat après confirmation du paiement.</div></div>
-      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Comment fonctionne la carte B2B ?<span class="ico">+</span></div><div class="faq-a">La carte B2B est entièrement personnalisée avec votre charte graphique et peut être commandée en volume. Le tarif est sur devis.</div></div>
-      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Mon profil est-il public ?<span class="ico">+</span></div><div class="faq-a">Votre profil est accessible via une URL unique. Vous contrôlez les informations affichées. Le QR code renvoie directement vers ce profil.</div></div>
+    <div class="steps">
+      <div class="step"><div class="snum">01</div><div class="sicon">🛒</div><div class="stitle">Commandez votre carte</div><p class="sdesc">Choisissez votre type de carte et remplissez le formulaire. Paiement sécurisé via Mobile Money ou carte bancaire.</p></div>
+      <div class="step"><div class="snum">02</div><div class="sicon">📬</div><div class="stitle">Recevez votre carte</div><p class="sdesc">Livraison sous 48h. Votre carte physique est accompagnée de votre identifiant unique et mot de passe.</p></div>
+      <div class="step"><div class="snum">03</div><div class="sicon">✨</div><div class="stitle">Activez votre profil</div><p class="sdesc">Connectez-vous avec vos credentials, personnalisez votre profil et partagez votre QR code.</p></div>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">Lead<em>Wase</em></div>
-        <p class="footer-tagline">Votre identité digitale professionnelle. Commandez, activez, développez votre réseau.</p>
-      </div>
-      <div>
-        <div class="footer-col-title">Produit</div>
-        <ul class="footer-links"><li>Carte Classique</li><li>Carte B2B</li><li>Offre Pro</li><li>Offre Business</li></ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Informations</div>
-        <ul class="footer-links"><li>À propos</li><li>Comment ça marche</li><li>Blog</li><li>Contact</li></ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Support</div>
-        <ul class="footer-links"><li>FAQ</li><li>Centre d'aide</li><li>Confidentialité</li><li>CGV</li></ul>
-      </div>
+  <div class="sec sec-o">
+    <div class="ey">Ils nous font confiance</div>
+    <div class="h2">Ce que disent nos clients</div>
+    <div class="testis">
+      <div class="testi"><div class="tq">« LeadWase a transformé ma manière de réseauter. Mon profil digital est devenu mon meilleur outil commercial. »</div><div class="ta">Ama Serwaa</div><div class="tr">Consultante, Accra</div></div>
+      <div class="testi"><div class="tq">« La livraison en 48h et l'activation immédiate du profil ont vraiment impressionné toute mon équipe. »</div><div class="ta">Boubacar Diallo</div><div class="tr">DG, Dakar</div></div>
+      <div class="testi"><div class="tq">« Depuis que je suis passé à Business, le CRM intégré m'a permis de conclure plus de deals. »</div><div class="ta">Fatou Camara</div><div class="tr">Entrepreneur, Abidjan</div></div>
     </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 LeadWase. Tous droits réservés.</span>
-      <div class="footer-legal"><a>Mentions légales</a><a>Confidentialité</a><a>CGV</a></div>
+  </div>
+
+  <div class="sec sec-w">
+    <div style="text-align:center;margin-bottom:28px;"><div class="ey" style="justify-content:center;">FAQ</div><div class="h2">Questions fréquentes</div></div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Que contient la livraison ?<span class="faq-ico">+</span></div><div class="faq-a">Vous recevez votre carte physique LeadWase ainsi qu'un document indiquant votre identifiant unique (LW-XXXXX) et votre mot de passe.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Puis-je changer d'offre ?<span class="faq-ico">+</span></div><div class="faq-a">Oui, vous pouvez passer de Free à Pro ou Business depuis votre profil. L'accès est immédiat après confirmation du paiement.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Mon profil est-il public ?<span class="faq-ico">+</span></div><div class="faq-a">Votre profil est accessible via une URL unique leadwase.com/profil/LW-XXXXX. Vous contrôlez les informations affichées.</div></div>
     </div>
+  </div>
+
+  <footer>
+    <div class="ft-grid">
+      <div><div class="fbrand">Lead<em>Wase</em></div><p class="ftag">Votre identité digitale professionnelle. Commandez, activez, développez votre réseau.</p></div>
+      <div><div class="fct">Produit</div><ul class="flinks"><li>Carte Classique</li><li>Carte B2B</li><li>Offre Pro</li><li>Offre Business</li></ul></div>
+      <div><div class="fct">Informations</div><ul class="flinks"><li>À propos</li><li>Blog</li><li>Contact</li></ul></div>
+      <div><div class="fct">Support</div><ul class="flinks"><li>FAQ</li><li>Centre d'aide</li><li>CGV</li></ul></div>
+    </div>
+    <div class="fbot">© 2026 LeadWase. Tous droits réservés.</div>
   </footer>
 </div>
 
-<!-- ══════════ PAGE 2 — COMMANDER ══════════ -->
+<!-- ══════════════════════════════
+     PAGE COMMANDER
+══════════════════════════════ -->
 <div id="page-order" class="page">
-  <nav class="main-nav">
-    <div class="nav-logo" onclick="goPage('home',document.querySelectorAll('.pnav-btn')[0])">Lead<em>Wase</em></div>
-    <div class="nav-items"><span class="nav-item" onclick="goPage('home',document.querySelectorAll('.pnav-btn')[0])">← Retour</span></div>
+  <nav class="tnav">
+    <div class="tlogo" onclick="goPage('home',document.querySelectorAll('.pn')[0])">Lead<em>Wase</em></div>
+    <div class="tlinks"><span class="tlink" onclick="goPage('home',document.querySelectorAll('.pn')[0])">← Accueil</span></div>
   </nav>
-  <div class="order-page">
-    <div class="order-hero">
-      <div class="order-breadcrumb">Accueil <span>/ Commander</span></div>
-      <div class="order-h1">Commander ma carte</div>
-      <div class="order-sub">Livraison sous 48h avec vos identifiants inclus.</div>
-    </div>
-    <div class="order-content">
-      <div class="order-form-box">
-        <div class="form-section-title"><span class="step-dot">1</span> Type de carte</div>
-        <div class="type-selector">
-          <div class="type-opt sel" id="type-classic" onclick="selectType('classic')">
-            <div class="type-opt-name">Classique</div>
-            <div class="type-opt-price">2 500 FCFA</div>
-          </div>
-          <div class="type-opt" id="type-b2b" onclick="selectType('b2b')">
-            <div class="type-opt-name">B2B</div>
-            <div class="type-opt-price">Sur devis</div>
-          </div>
+  <div class="order-hero">
+    <div class="obread">Accueil <span>/ Commander</span></div>
+    <div class="oh1">Commander ma carte</div>
+    <div class="osub">Livraison sous 48h avec vos identifiants inclus.</div>
+  </div>
+  <div class="order-wrap">
+    <div class="oform">
+      <!-- Type -->
+      <div class="fsec"><span class="fdot">1</span> Type de carte</div>
+      <div class="type-sel" id="type-sel">
+        <div class="topt sel" id="topt-classic" onclick="selectOrderType('classic')">
+          <div class="topt-n">Classique</div>
+          <div class="topt-p">2 500 FCFA</div>
         </div>
-
-        <div class="form-section-title"><span class="step-dot">2</span> Vos informations</div>
-        <div id="form-classic">
-          <div class="form-row duo">
-            <div class="f-group"><label class="f-label">Prénom *</label><input class="f-input" type="text" placeholder="Ex : Kofi"></div>
-            <div class="f-group"><label class="f-label">Nom *</label><input class="f-input" type="text" placeholder="Ex : Mensah"></div>
-          </div>
-          <div class="form-row duo">
-            <div class="f-group"><label class="f-label">Titre / Poste *</label><input class="f-input" type="text" placeholder="Ex : Directeur Commercial"></div>
-            <div class="f-group"><label class="f-label">Entreprise</label><input class="f-input" type="text" placeholder="Ex : AMANI Corp"></div>
-          </div>
-          <div class="form-row duo">
-            <div class="f-group"><label class="f-label">Téléphone *</label><input class="f-input" type="tel" placeholder="+225 07 00 00 00 00"></div>
-            <div class="f-group"><label class="f-label">Email *</label><input class="f-input" type="email" placeholder="kofi@amani.com"></div>
-          </div>
-          <div class="form-row">
-            <div class="f-group"><label class="f-label">Adresse de livraison *</label><input class="f-input" type="text" placeholder="Quartier, commune, ville, pays"></div>
-          </div>
+        <div class="topt" id="topt-b2b" onclick="selectOrderType('b2b')">
+          <div class="topt-n">B2B</div>
+          <div class="topt-p">Sur devis</div>
         </div>
-        <div id="form-b2b" style="display:none;">
-          <div class="form-row duo">
-            <div class="f-group"><label class="f-label">Nom de l'entreprise *</label><input class="f-input" type="text" placeholder="Ex : AMANI Consulting"></div>
-            <div class="f-group"><label class="f-label">Nombre de cartes *</label><select class="f-select"><option>10 – 25 cartes</option><option>26 – 50 cartes</option><option>51 – 100 cartes</option><option>100+</option></select></div>
-          </div>
-          <div class="form-row duo">
-            <div class="f-group"><label class="f-label">Responsable *</label><input class="f-input" type="text" placeholder="Nom du responsable"></div>
-            <div class="f-group"><label class="f-label">Email *</label><input class="f-input" type="email" placeholder="contact@entreprise.com"></div>
-          </div>
-          <div class="form-row">
-            <div class="f-group"><label class="f-label">Description du besoin</label><textarea class="f-input" rows="3" placeholder="Décrivez vos besoins de personnalisation..."></textarea></div>
-          </div>
-        </div>
-
-        <div class="form-divider"></div>
-        <div id="payment-section" class="form-section-title"><span class="step-dot">3</span> Paiement</div>
-        <div id="payment-section-content">
-          <p style="font-size:13px;color:var(--gray2);font-style:italic;margin-bottom:12px;">Choisissez votre mode de paiement :</p>
-          <div class="payment-row">
-            <div class="pay-opt sel" onclick="selPay(this)"><div class="pay-icon">📱</div><div class="pay-name">Mobile Money</div></div>
-            <div class="pay-opt" onclick="selPay(this)"><div class="pay-icon">💳</div><div class="pay-name">Carte</div></div>
-            <div class="pay-opt" onclick="selPay(this)"><div class="pay-icon">🏦</div><div class="pay-name">Virement</div></div>
-          </div>
-        </div>
-        <button class="submit-btn-big" onclick="showModal()">Valider ma commande →</button>
-        <p style="text-align:center;font-size:11px;color:var(--gray3);margin-top:10px;font-style:italic;">🔒 Paiement sécurisé · Livraison 48h</p>
       </div>
 
-      <div class="summary-box">
-        <div class="sum-card">
-          <div class="sum-title">Récapitulatif</div>
-          <div class="sum-row"><span class="sum-label">Carte Classique</span><span class="sum-val">2 500 FCFA</span></div>
-          <div class="sum-row"><span class="sum-label">Profil digital</span><span class="sum-val" style="color:var(--green);">Offert</span></div>
-          <div class="sum-row"><span class="sum-label">Livraison</span><span class="sum-val" style="color:var(--green);">Incluse</span></div>
-          <div class="sum-total-row"><span class="sum-total-label">Total</span><span class="sum-total-val">2 500 FCFA</span></div>
+      <!-- Formulaire classique -->
+      <div id="form-classic">
+        <div class="fsec"><span class="fdot">2</span> Vos informations</div>
+        <div class="frow">
+          <div class="fg"><label class="fl">Prénom *</label><input class="fi" id="f-prenom" type="text" placeholder="Ex : Kofi"></div>
+          <div class="fg"><label class="fl">Nom *</label><input class="fi" id="f-nom" type="text" placeholder="Ex : Mensah"></div>
         </div>
-        <div class="delivery-info">
-          <p><strong>Ce que vous recevrez :</strong><br>✦ Votre carte physique sous 48h<br>✦ Identifiant unique (LW-XXXXX)<br>✦ Mot de passe de connexion<br>✦ Accès profil digital Free</p>
+        <div class="frow">
+          <div class="fg"><label class="fl">Titre / Poste *</label><input class="fi" id="f-poste" type="text" placeholder="Ex : Directeur Commercial"></div>
+          <div class="fg"><label class="fl">Entreprise</label><input class="fi" id="f-entreprise" type="text" placeholder="Ex : AMANI Corp"></div>
         </div>
+        <div class="frow">
+          <div class="fg"><label class="fl">Téléphone *</label><input class="fi" id="f-tel" type="tel" placeholder="+225 07 00 00 00 00"></div>
+          <div class="fg"><label class="fl">Email *</label><input class="fi" id="f-email" type="email" placeholder="kofi@amani.com"></div>
+        </div>
+        <div class="fg"><label class="fl">Adresse de livraison *</label><input class="fi" id="f-adresse" type="text" placeholder="Quartier, commune, ville, pays"></div>
+      </div>
+
+      <!-- Formulaire B2B -->
+      <div id="form-b2b" style="display:none;">
+        <div class="fsec"><span class="fdot">2</span> Informations entreprise</div>
+        <div class="frow">
+          <div class="fg"><label class="fl">Nom de l'entreprise *</label><input class="fi" id="b-nom" type="text" placeholder="Ex : AMANI Consulting"></div>
+          <div class="fg"><label class="fl">Nombre de cartes *</label>
+            <select class="fi" id="b-qty"><option>10 – 25 cartes</option><option>26 – 50 cartes</option><option>51 – 100 cartes</option><option>100+</option></select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label class="fl">Responsable *</label><input class="fi" id="b-resp" type="text" placeholder="Nom du responsable"></div>
+          <div class="fg"><label class="fl">Email *</label><input class="fi" id="b-email" type="email" placeholder="contact@entreprise.com"></div>
+        </div>
+        <div class="fg"><label class="fl">Description du besoin</label><textarea class="fi" id="b-desc" rows="3" placeholder="Décrivez vos besoins de personnalisation..."></textarea></div>
+      </div>
+
+      <!-- Paiement -->
+      <div id="pay-section">
+        <div style="height:1px;background:var(--gray5);margin:20px 0;"></div>
+        <div class="fsec"><span class="fdot">3</span> Paiement</div>
+        <p style="font-size:13px;color:var(--gray2);font-style:italic;margin-bottom:10px;">Choisissez votre mode de paiement :</p>
+        <div class="pay-row">
+          <div class="popt sel" onclick="selPay(this)"><div class="picon">📱</div><div class="pname">Mobile Money</div></div>
+          <div class="popt" onclick="selPay(this)"><div class="picon">💳</div><div class="pname">Carte</div></div>
+          <div class="popt" onclick="selPay(this)"><div class="picon">🏦</div><div class="pname">Virement</div></div>
+        </div>
+      </div>
+
+      <button class="btn-blk" style="margin-top:24px;" onclick="submitOrder()">Valider ma commande →</button>
+      <p style="text-align:center;font-size:11px;color:var(--gray3);margin-top:8px;font-style:italic;">🔒 Paiement sécurisé · Livraison 48h</p>
+    </div>
+
+    <!-- Résumé -->
+    <div class="osum">
+      <div class="osum-t">Récapitulatif</div>
+      <div class="orow"><span class="olbl" id="sum-type">Carte Classique</span><span class="oval" id="sum-price">2 500 FCFA</span></div>
+      <div class="orow"><span class="olbl">Profil digital</span><span class="oval" style="color:var(--green);">Offert</span></div>
+      <div class="orow"><span class="olbl">Livraison</span><span class="oval" style="color:var(--green);">Incluse</span></div>
+      <div class="ototal"><span class="otl">Total</span><span class="otv" id="sum-total">2 500 FCFA</span></div>
+      <div class="dinfo">
+        <strong>Ce que vous recevrez :</strong><br>
+        ✦ Votre carte physique sous 48h<br>
+        ✦ Identifiant unique (LW-XXXXX)<br>
+        ✦ Mot de passe de connexion<br>
+        ✦ Accès profil digital Free
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══════════ PAGE 3 — CONNEXION ══════════ -->
+<!-- ══════════════════════════════
+     PAGE CONNEXION
+══════════════════════════════ -->
 <div id="page-login" class="page">
-  <div class="login-page">
-    <div class="login-left">
-      <div class="login-left-logo">Lead<em>Wase</em></div>
-      <h2 class="login-left-h">Bienvenue<br>sur votre espace.</h2>
-      <p class="login-left-p">Connectez-vous avec les identifiants reçus lors de la livraison de votre carte.</p>
+  <div class="login-wrap">
+    <div class="login-l">
+      <div class="ll-logo">Lead<em>Wase</em></div>
+      <h2 class="ll-h">Bienvenue<br>sur votre espace.</h2>
+      <p class="ll-p">Connectez-vous avec les identifiants reçus lors de la livraison de votre carte.</p>
     </div>
-    <div class="login-right">
-      <div class="login-form-title">Accéder à mon profil</div>
-      <p class="login-form-sub">Saisissez vos identifiants de connexion remis avec votre carte LeadWase.</p>
-      <div class="hint-box"><p><strong>Où trouver mes identifiants ?</strong><br>Ils sont indiqués sur le document livré avec votre carte. Format : <strong>LW-XXXXX</strong></p></div>
-      <div class="l-group"><label class="l-label">Identifiant unique</label><input class="l-input" type="text" placeholder="Ex : LW-48291"></div>
-      <div class="l-group"><label class="l-label">Mot de passe</label><input class="l-input" type="password" placeholder="••••••••••"></div>
-      <button class="l-btn" onclick="goPage('profile',document.querySelectorAll('.pnav-btn')[3])">Se connecter →</button>
-      <p class="l-forgot">Mot de passe oublié ?</p>
-      <div class="l-divider"><span>Pas encore de carte ?</span></div>
-      <p class="l-demo-note">Commandez votre carte LeadWase et recevez vos accès sous 48h.<br><span style="color:var(--green);cursor:pointer;text-decoration:underline;" onclick="goPage('order',document.querySelectorAll('.pnav-btn')[1])">Commander maintenant →</span></p>
+    <div class="login-r">
+      <div class="lt">Accéder à mon profil</div>
+      <p class="ls">Saisissez vos identifiants de connexion remis avec votre carte LeadWase.</p>
+      <div class="hint"><strong>Où trouver mes identifiants ?</strong><br>Ils sont indiqués sur le document livré avec votre carte. Format : <strong>LW-XXXXX</strong><br><em style="color:var(--green);">Démo : utilisez n'importe quel identifiant LW-XXXXX</em></div>
+      <div class="fg"><label class="fl">Identifiant unique</label><input class="fi" id="l-id" type="text" placeholder="Ex : LW-48291"></div>
+      <div class="fg"><label class="fl">Mot de passe</label><input class="fi" id="l-pwd" type="password" placeholder="••••••••••">
+        <div class="err-msg" id="login-err">Identifiant ou mot de passe incorrect.</div>
+      </div>
+      <button class="btn-blk" style="margin-top:4px;" onclick="doLogin()">Se connecter →</button>
+      <p class="lforgot">Mot de passe oublié ?</p>
+      <div class="ldiv"><span>Pas encore de carte ?</span></div>
+      <p class="ldemo">Commandez votre carte LeadWase et recevez vos accès sous 48h.<br>
+        <span style="color:var(--green);cursor:pointer;text-decoration:underline;" onclick="goPage('order',document.querySelectorAll('.pn')[1])">Commander maintenant →</span>
+      </p>
     </div>
   </div>
 </div>
 
-<!-- ══════════ PAGE 4 — PROFIL ══════════ -->
+<!-- ══════════════════════════════
+     PAGE PROFIL
+══════════════════════════════ -->
 <div id="page-profile" class="page">
-  <div class="profile-page">
-    <div class="profile-brand-bar">
-      <div class="pb-logo">Lead<em>Wase</em></div>
-      <div class="pb-verified">Profil vérifié</div>
+  <div class="prof-bar">
+    <div class="pb2-logo">Lead<em>Wase</em></div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="pb2-v">Profil vérifié</div>
+      <button class="aabtn" onclick="openEditProfile()">✏️ Modifier</button>
     </div>
-    <div class="profile-cover"><div class="profile-cover-line"></div></div>
-    <div class="profile-main">
-      <div class="profile-avatar-wrap">
-        <div class="profile-avatar">KM</div>
-        <div class="profile-plan-tag">FREE</div>
-      </div>
-      <div class="profile-name-row">
-        <div class="profile-name">Kofi Mensah</div>
-        <div class="profile-job">Directeur Commercial</div>
-        <div class="profile-company">AMANI Corp · Abidjan, CI</div>
-      </div>
-      <button class="profile-save-btn">📲 Enregistrer le contact</button>
-      <div class="contact-grid">
-        <div class="c-tile"><div class="c-tile-icon">📞</div><div><div class="c-tile-label">Téléphone</div><div class="c-tile-val">+225 07 00 00 00</div></div></div>
-        <div class="c-tile"><div class="c-tile-icon">✉️</div><div><div class="c-tile-label">Email</div><div class="c-tile-val">kofi@amani.com</div></div></div>
-        <div class="c-tile"><div class="c-tile-icon">🏢</div><div><div class="c-tile-label">Entreprise</div><div class="c-tile-val">AMANI Corp</div></div></div>
-        <div class="c-tile"><div class="c-tile-icon">📍</div><div><div class="c-tile-label">Localisation</div><div class="c-tile-val">Abidjan, CI</div></div></div>
-      </div>
-      <div class="qr-box">
-        <div class="qr-visual" id="qr-render"></div>
-        <div class="qr-url">leadwase.com/profil/LW-48291</div>
-      </div>
-      <div class="locked-features">
-        <div class="locked-title"><span class="lock-icon">🔒</span> Fonctionnalités non disponibles sur Free</div>
-        <div class="locked-item"><span class="lock-icon">🔒</span> Liens réseaux sociaux</div>
-        <div class="locked-item"><span class="lock-icon">🔒</span> Portfolio / Galerie média</div>
-        <div class="locked-item"><span class="lock-icon">🔒</span> Statistiques de visites</div>
-        <div class="locked-item"><span class="lock-icon">🔒</span> Formulaire de contact</div>
-        <div class="locked-item"><span class="lock-icon">🔒</span> CRM et export des contacts</div>
-      </div>
-      <div class="upgrade-cta">
-        <div class="upgrade-cta-title">🚀 Passez à Pro ou Business</div>
-        <div class="upgrade-cta-text">Débloquez des fonctionnalités avancées pour développer votre réseau.</div>
-        <div class="upgrade-cta-btns">
-          <button class="ucta-pro" onclick="goPage('offers',document.querySelectorAll('.pnav-btn')[4])">Passer à Pro</button>
-          <button class="ucta-biz" onclick="goPage('offers',document.querySelectorAll('.pnav-btn')[4])">Voir Business</button>
-        </div>
+  </div>
+  <div class="prof-cover"><div class="prof-cover-line"></div></div>
+  <div class="prof-main">
+    <div class="pav-wrap">
+      <div class="pav" id="prof-avatar">KM</div>
+      <div class="plan-tag" id="prof-plan">FREE</div>
+    </div>
+    <div class="pname" id="prof-name">Kofi Mensah</div>
+    <div class="pjob" id="prof-job">Directeur Commercial</div>
+    <div class="pcomp" id="prof-comp">AMANI Corp · Abidjan, CI</div>
+    <button class="psave" onclick="saveContact()">📲 Enregistrer le contact</button>
+    <div class="ctiles">
+      <div class="ctile" onclick="callPhone()"><div class="cticon">📞</div><div><div class="ctl">Téléphone</div><div class="ctv" id="prof-tel">+225 07 00 00 00</div></div></div>
+      <div class="ctile" onclick="sendEmail()"><div class="cticon">✉️</div><div><div class="ctl">Email</div><div class="ctv" id="prof-email-d">kofi@amani.com</div></div></div>
+      <div class="ctile"><div class="cticon">🏢</div><div><div class="ctl">Entreprise</div><div class="ctv" id="prof-ent">AMANI Corp</div></div></div>
+      <div class="ctile"><div class="cticon">📍</div><div><div class="ctl">Localisation</div><div class="ctv" id="prof-loc">Abidjan, CI</div></div></div>
+    </div>
+    <div class="qr-box">
+      <div class="qr-grid" id="qr-render"></div>
+      <div class="qr-url" id="prof-url">leadwase.com/profil/LW-48291</div>
+    </div>
+    <div class="locked">
+      <div class="locked-t">🔒 Fonctionnalités non disponibles sur Free</div>
+      <div class="litem">🔒 Liens réseaux sociaux</div>
+      <div class="litem">🔒 Portfolio / Galerie média</div>
+      <div class="litem">🔒 Statistiques de visites</div>
+      <div class="litem">🔒 Formulaire de contact</div>
+      <div class="litem">🔒 CRM et export des contacts</div>
+    </div>
+    <div class="ucta">
+      <div class="ucta-t">🚀 Passez à Pro ou Business</div>
+      <div class="ucta-p">Débloquez des fonctionnalités avancées pour développer votre réseau.</div>
+      <div class="ucta-btns">
+        <button class="ub1" onclick="goPage('offers',document.querySelectorAll('.pn')[4])">Passer à Pro</button>
+        <button class="ub2" onclick="goPage('offers',document.querySelectorAll('.pn')[4])">Voir Business</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══════════ PAGE 5 — OFFRES ══════════ -->
+<!-- Edit Profile Modal -->
+<div class="edit-overlay" id="edit-overlay">
+  <div class="edit-box">
+    <div class="edit-title">✏️ Modifier mon profil</div>
+    <div class="fg"><label class="fl">Prénom et Nom</label><input class="fi" id="ep-name" type="text"></div>
+    <div class="fg"><label class="fl">Titre / Poste</label><input class="fi" id="ep-job" type="text"></div>
+    <div class="fg"><label class="fl">Entreprise</label><input class="fi" id="ep-ent" type="text"></div>
+    <div class="fg"><label class="fl">Localisation</label><input class="fi" id="ep-loc" type="text"></div>
+    <div class="fg"><label class="fl">Téléphone</label><input class="fi" id="ep-tel" type="tel"></div>
+    <div class="fg"><label class="fl">Email</label><input class="fi" id="ep-email" type="email"></div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn-g" style="flex:1;" onclick="saveProfile()">Enregistrer</button>
+      <button style="flex:1;padding:12px;border:1px solid var(--gray5);background:transparent;font-family:var(--s);font-size:13px;cursor:pointer;border-radius:2px;" onclick="closeEditProfile()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PAGE OFFRES
+══════════════════════════════ -->
 <div id="page-offers" class="page">
-  <div class="offers-page">
-    <nav class="main-nav">
-      <div class="nav-logo" onclick="goPage('home',document.querySelectorAll('.pnav-btn')[0])">Lead<em>Wase</em></div>
-      <div class="nav-items"><span class="nav-item" onclick="goPage('profile',document.querySelectorAll('.pnav-btn')[3])">← Mon profil</span></div>
-    </nav>
-    <div class="offers-hero">
-      <h1 class="offers-h1">Choisissez votre <em>offre</em></h1>
-      <p class="offers-sub">Débloquez instantanément les fonctionnalités. Sans engagement.</p>
+  <nav class="tnav">
+    <div class="tlogo" onclick="goPage('home',document.querySelectorAll('.pn')[0])">Lead<em>Wase</em></div>
+    <div class="tlinks"><span class="tlink" onclick="goPage('profile',document.querySelectorAll('.pn')[3])">← Mon profil</span></div>
+  </nav>
+  <div class="offers-hero">
+    <h1 class="oh1b">Choisissez votre <em>offre</em></h1>
+    <p class="osub2">Débloquez instantanément les fonctionnalités. Sans engagement.</p>
+  </div>
+  <div class="offers-grid">
+    <div class="ocol">
+      <div class="oplan">Free</div>
+      <div class="oprice">0 <span>FCFA/mois</span></div>
+      <p class="odesc">Inclus avec votre carte LeadWase.</p>
+      <ul class="ofeats">
+        <li><span class="ck">✓</span> Profil digital</li>
+        <li><span class="ck">✓</span> QR Code unique</li>
+        <li><span class="ck">✓</span> Enregistrement contact</li>
+        <li><span class="ck">✓</span> Tel + email visibles</li>
+        <li><span class="cx">✗</span> Réseaux sociaux</li>
+        <li><span class="cx">✗</span> Statistiques</li>
+        <li><span class="cx">✗</span> Portfolio média</li>
+        <li><span class="cx">✗</span> CRM leads</li>
+      </ul>
+      <button class="obtn out" id="btn-free">Offre actuelle</button>
     </div>
-    <div class="offers-grid">
-      <div class="offer-col">
-        <div class="o-plan">Free</div>
-        <div class="o-price">0 <span>FCFA/mois</span></div>
-        <p class="o-desc">Inclus avec votre carte LeadWase.</p>
-        <ul class="o-features">
-          <li><span class="ck">✓</span> Profil digital personnalisé</li>
-          <li><span class="ck">✓</span> QR Code unique</li>
-          <li><span class="ck">✓</span> Enregistrement du contact</li>
-          <li><span class="ck">✓</span> Téléphone + email visibles</li>
-          <li><span class="cx">✗</span> Réseaux sociaux</li>
-          <li><span class="cx">✗</span> Statistiques de visites</li>
-          <li><span class="cx">✗</span> Portfolio média</li>
-          <li><span class="cx">✗</span> CRM leads</li>
-        </ul>
-        <button class="o-btn outline">Offre actuelle</button>
-      </div>
-      <div class="offer-col pro-col">
-        <div class="offer-badge">Recommandé</div>
-        <div class="o-plan">Pro</div>
-        <div class="o-price">3 500 <span>FCFA/mois</span></div>
-        <p class="o-desc">Pour les professionnels qui veulent plus de visibilité.</p>
-        <ul class="o-features">
-          <li><span class="ck">✓</span> Tout le Free inclus</li>
-          <li><span class="ck">✓</span> Liens réseaux sociaux</li>
-          <li><span class="ck">✓</span> Statistiques de visites</li>
-          <li><span class="ck">✓</span> Portfolio / Galerie média</li>
-          <li><span class="ck">✓</span> Formulaire de contact</li>
-          <li><span class="ck">✓</span> Support prioritaire</li>
-          <li><span class="cx">✗</span> CRM leads</li>
-          <li><span class="cx">✗</span> Export CSV</li>
-        </ul>
-        <button class="o-btn filled">Passer à Pro →</button>
-      </div>
-      <div class="offer-col">
-        <div class="o-plan">Business</div>
-        <div class="o-price">9 900 <span>FCFA/mois</span></div>
-        <p class="o-desc">Pour les équipes et entreprises.</p>
-        <ul class="o-features">
-          <li><span class="ck">✓</span> Tout le Pro inclus</li>
-          <li><span class="ck">✓</span> Gestion multi-profils</li>
-          <li><span class="ck">✓</span> CRM leads intégré</li>
-          <li><span class="ck">✓</span> Export contacts CSV</li>
-          <li><span class="ck">✓</span> Suppression logo LeadWase</li>
-          <li><span class="ck">✓</span> Tableau de bord équipe</li>
-          <li><span class="ck">✓</span> Support dédié 24/7</li>
-          <li><span class="ck">✓</span> Intégration CRM externe</li>
-        </ul>
-        <button class="o-btn dark">Passer à Business →</button>
-      </div>
+    <div class="ocol pro">
+      <div class="obadge">Recommandé</div>
+      <div class="oplan">Pro</div>
+      <div class="oprice">3 500 <span>FCFA/mois</span></div>
+      <p class="odesc">Pour les professionnels qui veulent plus de visibilité.</p>
+      <ul class="ofeats">
+        <li><span class="ck">✓</span> Tout le Free inclus</li>
+        <li><span class="ck">✓</span> Liens réseaux sociaux</li>
+        <li><span class="ck">✓</span> Statistiques de visites</li>
+        <li><span class="ck">✓</span> Portfolio / Galerie</li>
+        <li><span class="ck">✓</span> Formulaire de contact</li>
+        <li><span class="ck">✓</span> Support prioritaire</li>
+        <li><span class="cx">✗</span> CRM leads</li>
+        <li><span class="cx">✗</span> Export CSV</li>
+      </ul>
+      <button class="obtn fill" onclick="upgradePlan('PRO','3500')">Passer à Pro →</button>
     </div>
-    <div class="compare-section">
-      <div class="compare-title">Comparaison détaillée</div>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-        <table class="compare-table" style="min-width:400px;">
-          <thead><tr><th style="width:40%;">Fonctionnalité</th><th>Free</th><th class="th-pro">Pro</th><th>Business</th></tr></thead>
-          <tbody>
-            <tr><td>Profil digital</td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>QR Code unique</td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Réseaux sociaux</td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Statistiques</td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Portfolio média</td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Formulaire contact</td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>CRM leads</td><td><span class="t-cross">✗</span></td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Export CSV</td><td><span class="t-cross">✗</span></td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td></tr>
-            <tr><td>Multi-profils</td><td><span class="t-cross">✗</span></td><td><span class="t-cross">✗</span></td><td><span class="t-check">✓</span></td></tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="ocol">
+      <div class="oplan">Business</div>
+      <div class="oprice">9 900 <span>FCFA/mois</span></div>
+      <p class="odesc">Pour les équipes et entreprises.</p>
+      <ul class="ofeats">
+        <li><span class="ck">✓</span> Tout le Pro inclus</li>
+        <li><span class="ck">✓</span> Gestion multi-profils</li>
+        <li><span class="ck">✓</span> CRM leads intégré</li>
+        <li><span class="ck">✓</span> Export contacts CSV</li>
+        <li><span class="ck">✓</span> Suppression logo LW</li>
+        <li><span class="ck">✓</span> Tableau de bord équipe</li>
+        <li><span class="ck">✓</span> Support dédié 24/7</li>
+        <li><span class="ck">✓</span> Intégration CRM externe</li>
+      </ul>
+      <button class="obtn dk" onclick="upgradePlan('BUSINESS','9900')">Passer à Business →</button>
     </div>
+  </div>
+  <div class="compare">
+    <h3>Comparaison détaillée</h3>
+    <table class="ctable">
+      <thead><tr><th style="width:40%;text-align:left;">Fonctionnalité</th><th>Free</th><th class="pro-h">Pro</th><th>Business</th></tr></thead>
+      <tbody>
+        <tr><td>Profil digital</td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>QR Code</td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Réseaux sociaux</td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Statistiques</td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Portfolio média</td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Formulaire contact</td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>CRM leads</td><td><span class="tcx">✗</span></td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Export CSV</td><td><span class="tcx">✗</span></td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td></tr>
+        <tr><td>Multi-profils</td><td><span class="tcx">✗</span></td><td><span class="tcx">✗</span></td><td><span class="tck">✓</span></td></tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
-<!-- ══════════ PAGE 6 — ADMIN ══════════ -->
+<!-- ══════════════════════════════
+     PAGE ADMIN
+══════════════════════════════ -->
 <div id="page-admin" class="page">
-  <div class="admin-page">
-    <div class="admin-layout">
-      <!-- Sidebar desktop -->
-      <div class="admin-sidebar">
-        <div style="padding:20px 16px;border-bottom:1px solid var(--gray1);">
-          <div style="font-family:var(--serif);font-size:16px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;">Lead<em style="color:var(--green3);font-style:normal;">Wase</em></div>
-          <div style="font-size:9px;color:var(--gray2);letter-spacing:2px;margin-top:2px;">Administration</div>
+  <div class="admin-wrap">
+    <!-- Sidebar desktop -->
+    <div class="admin-sidebar" id="admin-sidebar">
+      <div style="padding:18px 14px;border-bottom:1px solid var(--gray1);">
+        <div style="font-size:15px;font-weight:bold;color:var(--white);letter-spacing:1px;text-transform:uppercase;font-family:var(--s);">Lead<em style="color:var(--green3);font-style:normal;">Wase</em></div>
+        <div style="font-size:9px;color:var(--gray2);letter-spacing:2px;margin-top:2px;">Administration</div>
+      </div>
+      <div style="padding:14px 10px;">
+        <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);padding:0 8px;margin-bottom:6px;">Principal</div>
+        <div onclick="switchAdmin('dashboard')" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:3px;cursor:pointer;background:var(--green);color:var(--white);font-size:13px;margin-bottom:2px;" id="sb-dashboard">📊 Tableau de bord</div>
+        <div onclick="switchAdmin('orders')" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" id="sb-orders" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="if(!this.classList.contains('sb-active')){this.style.background='';this.style.color='var(--gray3)';}">🛒 Commandes <span style="margin-left:auto;background:var(--green3);color:var(--black);font-size:9px;font-weight:bold;padding:2px 6px;border-radius:10px;" id="sb-orders-badge">3</span></div>
+        <div onclick="switchAdmin('genaccess')" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" id="sb-genaccess" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="if(!this.classList.contains('sb-active')){this.style.background='';this.style.color='var(--gray3)';}">🔑 Générer accès</div>
+        <div onclick="switchAdmin('subs')" style="display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" id="sb-subs" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="if(!this.classList.contains('sb-active')){this.style.background='';this.style.color='var(--gray3)';}">📈 Abonnements</div>
+      </div>
+    </div>
+    <!-- Mobile tabs -->
+    <div class="admin-tabs">
+      <div class="atab active" onclick="switchAdmin('dashboard',this)">📊 Dashboard</div>
+      <div class="atab" onclick="switchAdmin('orders',this)">🛒 Commandes</div>
+      <div class="atab" onclick="switchAdmin('genaccess',this)">🔑 Accès</div>
+      <div class="atab" onclick="switchAdmin('subs',this)">📈 Abonnements</div>
+    </div>
+    <div class="admin-content">
+
+      <!-- DASHBOARD -->
+      <div class="admin-section active" id="admin-dashboard">
+        <div class="aheader"><div class="ah1">Tableau de bord</div><div class="adate" id="admin-date"></div></div>
+        <div class="kpis">
+          <div class="kpi g"><div class="klbl">Commandes ce mois</div><div class="knum" id="kpi-orders">47</div><div class="ktrend">↑ +12 vs mois dernier</div></div>
+          <div class="kpi b"><div class="klbl">Revenus (FCFA)</div><div class="knum" id="kpi-rev">287K</div><div class="ktrend">↑ +18%</div></div>
+          <div class="kpi go"><div class="klbl">Abonnés Pro/Business</div><div class="knum" id="kpi-subs">134</div><div class="ktrend">↑ +9 nouveaux</div></div>
+          <div class="kpi r"><div class="klbl">En attente</div><div class="knum" id="kpi-pending">3</div><div class="ktrend dn">⚠ À traiter</div></div>
         </div>
-        <div style="padding:16px 10px 8px;">
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);padding:0 8px;margin-bottom:6px;">Principal</div>
-          <div class="sidebar-item active" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;background:var(--green);color:var(--white);font-size:13px;margin-bottom:2px;">📊 Tableau de bord</div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">🛒 Commandes <span style="margin-left:auto;background:var(--green3);color:var(--black);font-size:9px;font-weight:bold;padding:2px 7px;border-radius:10px;">3</span></div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">👥 Utilisateurs</div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">🔑 Générer accès</div>
-        </div>
-        <div style="padding:16px 10px 8px;border-top:1px solid var(--gray1);">
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray2);padding:0 8px;margin-bottom:6px;">Finances</div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">💰 Paiements</div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">📈 Abonnements</div>
-          <div class="sidebar-item" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;cursor:pointer;color:var(--gray3);font-size:13px;margin-bottom:2px;transition:all .2s;" onmouseover="this.style.background='var(--gray1)';this.style.color='var(--white)'" onmouseout="this.style.background='';this.style.color='var(--gray3)'">📋 Devis B2B <span style="margin-left:auto;background:var(--green3);color:var(--black);font-size:9px;font-weight:bold;padding:2px 7px;border-radius:10px;">1</span></div>
+        <div class="acard">
+          <div class="acard-h"><div class="acard-t">Dernières commandes</div><div class="acard-a" onclick="switchAdmin('orders')">Voir tout →</div></div>
+          <div class="tscroll"><table class="otable" id="orders-table-dash"></table></div>
         </div>
       </div>
-      <!-- Mobile tabs -->
-      <div class="admin-mobile-tabs">
-        <div class="admin-tab active">📊 Dashboard</div>
-        <div class="admin-tab">🛒 Commandes</div>
-        <div class="admin-tab">👥 Utilisateurs</div>
-        <div class="admin-tab">🔑 Accès</div>
-        <div class="admin-tab">💰 Paiements</div>
-        <div class="admin-tab">📈 Abonnements</div>
+
+      <!-- COMMANDES -->
+      <div class="admin-section" id="admin-orders">
+        <div class="aheader"><div class="ah1">Toutes les commandes</div></div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+          <select class="fi" style="max-width:160px;" onchange="filterOrders(this.value)">
+            <option value="all">Tous les statuts</option>
+            <option value="Nouveau">Nouveau</option>
+            <option value="En cours">En cours</option>
+            <option value="Livré">Livré</option>
+          </select>
+          <button class="tbtn" onclick="switchAdmin('genaccess')">+ Générer accès</button>
+        </div>
+        <div class="acard">
+          <div class="tscroll"><table class="otable" id="orders-table-full"></table></div>
+        </div>
       </div>
 
-      <div class="admin-content">
-        <div class="admin-header">
-          <div class="admin-h1">Tableau de bord</div>
-          <div class="admin-date">Lundi 12 Mai 2026</div>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi-card green"><div class="kpi-label">Commandes ce mois</div><div class="kpi-num">47</div><div class="kpi-trend">↑ +12 vs mois dernier</div></div>
-          <div class="kpi-card black"><div class="kpi-label">Revenus (FCFA)</div><div class="kpi-num">287K</div><div class="kpi-trend">↑ +18%</div></div>
-          <div class="kpi-card gold"><div class="kpi-label">Abonnés Pro / Business</div><div class="kpi-num">134</div><div class="kpi-trend">↑ +9 nouveaux</div></div>
-          <div class="kpi-card red"><div class="kpi-label">En attente</div><div class="kpi-num">3</div><div class="kpi-trend down">⚠ À traiter</div></div>
-        </div>
-        <div class="admin-grid">
-          <!-- Commandes -->
-          <div class="admin-card" style="grid-column:1/-1;">
-            <div class="admin-card-header"><div class="admin-card-title">Dernières commandes</div><div class="admin-card-action">Voir tout →</div></div>
-            <div class="orders-scroll">
-              <table class="orders-table">
-                <thead><tr><th>Commande</th><th>Client</th><th>Type</th><th>Montant</th><th>Statut</th><th>Action</th></tr></thead>
-                <tbody>
-                  <tr><td>#CMD-0051</td><td>Ama Serwaa</td><td>Classique</td><td>2 500 FCFA</td><td><span class="status-pill status-new">Nouveau</span></td><td><button class="admin-action-btn" onclick="generateFromOrder('Ama Serwaa')">Générer accès</button></td></tr>
-                  <tr><td>#CMD-0050</td><td>Boubacar Diallo</td><td>B2B · 20</td><td>Devis</td><td><span class="status-pill status-processing">En cours</span></td><td><button class="admin-action-btn">Voir détail</button></td></tr>
-                  <tr><td>#CMD-0049</td><td>Fatou Camara</td><td>Classique</td><td>2 500 FCFA</td><td><span class="status-pill status-delivered">Livré</span></td><td><button class="admin-action-btn">Voir profil</button></td></tr>
-                  <tr><td>#CMD-0048</td><td>Moussa Koné</td><td>Classique</td><td>2 500 FCFA</td><td><span class="status-pill status-delivered">Livré</span></td><td><button class="admin-action-btn">Voir profil</button></td></tr>
-                </tbody>
-              </table>
+      <!-- GÉNÉRER ACCÈS -->
+      <div class="admin-section" id="admin-genaccess">
+        <div class="aheader"><div class="ah1">Générer des accès</div></div>
+        <div class="acard">
+          <div class="acard-h"><div class="acard-t">🔑 Créer des identifiants</div></div>
+          <div class="gen-box">
+            <div class="gen-info">Renseignez les informations du client pour générer automatiquement son identifiant unique et son mot de passe.</div>
+            <div class="frow admin">
+              <div class="fg"><label class="fl">Nom complet *</label><input class="fi" id="gen-name" type="text" placeholder="Nom du client"></div>
+              <div class="fg"><label class="fl">Email *</label><input class="fi" id="gen-email" type="email" placeholder="email@client.com"></div>
             </div>
-          </div>
-
-          <!-- Générer accès -->
-          <div class="admin-card">
-            <div class="admin-card-header"><div class="admin-card-title">🔑 Générer des accès</div></div>
-            <div class="gen-form-box">
-              <div class="gen-info">Renseignez les informations du client pour générer son identifiant et mot de passe.</div>
-              <div class="gen-row duo">
-                <div><div class="gen-label">Nom complet</div><input class="gen-input" type="text" placeholder="Nom du client" id="gen-name"></div>
-                <div><div class="gen-label">Email</div><input class="gen-input" type="email" placeholder="email@client.com" id="gen-email"></div>
-              </div>
-              <div class="gen-row duo">
-                <div><div class="gen-label">N° de commande</div><input class="gen-input" type="text" placeholder="#CMD-XXXX" id="gen-cmd"></div>
-                <div><div class="gen-label">Type de carte</div><select class="gen-input" id="gen-type"><option>Classique</option><option>B2B</option></select></div>
-              </div>
-              <button class="gen-btn" onclick="generateCredentials()">Générer les accès</button>
-              <div class="gen-output" id="gen-output">
-                <div class="gen-output-label">Identifiant généré</div>
-                <div class="gen-output-id" id="out-id">LW-XXXXX</div>
-                <div class="gen-output-label" style="margin-top:10px;">Mot de passe</div>
-                <div class="gen-output-pwd" id="out-pwd">••••••••</div>
-              </div>
+            <div class="frow admin">
+              <div class="fg"><label class="fl">N° de commande</label><input class="fi" id="gen-cmd" type="text" placeholder="#CMD-XXXX"></div>
+              <div class="fg"><label class="fl">Type de carte</label><select class="fi" id="gen-type"><option>Classique</option><option>B2B</option></select></div>
             </div>
-          </div>
-
-          <!-- Abonnements -->
-          <div class="admin-card">
-            <div class="admin-card-header"><div class="admin-card-title">📈 Abonnements actifs</div><div class="admin-card-action">Gérer →</div></div>
-            <div style="padding:16px 20px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--gray5);">
-                <div><div style="font-weight:bold;font-size:14px;font-family:var(--serif);">Free</div><div style="font-size:11px;color:var(--gray3);">Sans abonnement</div></div>
-                <div style="font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--black);">1 834</div>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--gray5);">
-                <div><div style="font-weight:bold;font-size:14px;font-family:var(--serif);">Pro</div><div style="font-size:11px;color:var(--gray3);">3 500 FCFA/mois</div></div>
-                <div style="font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--green);">112</div>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                <div><div style="font-weight:bold;font-size:14px;font-family:var(--serif);">Business</div><div style="font-size:11px;color:var(--gray3);">9 900 FCFA/mois</div></div>
-                <div style="font-family:var(--serif);font-size:22px;font-weight:bold;color:var(--black);">22</div>
-              </div>
+            <button class="btn-blk" style="max-width:200px;margin-top:4px;" onclick="generateCredentials()">Générer les accès</button>
+            <div class="gout" id="gen-output">
+              <div class="gol">Identifiant généré</div>
+              <div class="goid" id="out-id">LW-XXXXX</div>
+              <div class="gol" style="margin-top:10px;">Mot de passe</div>
+              <div class="gopwd" id="out-pwd">••••••••</div>
+              <button style="margin-top:14px;padding:8px 18px;background:var(--green);color:var(--white);border:none;font-family:var(--s);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px;" onclick="copyCredentials()">Copier les accès</button>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- ABONNEMENTS -->
+      <div class="admin-section" id="admin-subs">
+        <div class="aheader"><div class="ah1">Abonnements actifs</div></div>
+        <div class="acard">
+          <div class="sub-info" id="subs-info"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="order-modal">
-  <div class="modal-box">
-    <div class="modal-icon">✅</div>
-    <div class="modal-title">Commande confirmée !</div>
-    <p class="modal-text">Votre commande a bien été enregistrée. Voici vos identifiants qui seront livrés avec votre carte :</p>
-    <div class="modal-id">LW-48291</div><br>
-    <div class="modal-pwd">Lw@8k2#9mX</div>
-    <p class="modal-note">⚠ Conservez ces informations précieusement pour vous connecter à la plateforme.</p>
-    <button class="modal-btn" onclick="closeModal()">Compris, j'attends ma carte →</button>
+<!-- MODAL CONFIRMATION -->
+<div class="mover" id="order-modal">
+  <div class="mbox">
+    <div class="micon">✅</div>
+    <div class="mtitle">Commande confirmée !</div>
+    <p class="mtext">Votre commande a bien été enregistrée. Voici vos identifiants de connexion qui seront livrés avec votre carte :</p>
+    <div class="mid" id="modal-id">LW-48291</div><br>
+    <div class="mpwd" id="modal-pwd">Lw@8k2#9mX</div>
+    <p class="mnote">⚠ Conservez précieusement ces informations. Vous en aurez besoin pour vous connecter.</p>
+    <button class="mbtn" onclick="confirmOrder()">Compris, j'attends ma carte →</button>
   </div>
 </div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
 <script>
-function goPage(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.pnav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  const m={home:0,order:1,login:2,profile:3,offers:4,admin:5};
-  document.querySelectorAll('.pnav-btn')[m[id]].classList.add('active');
-  window.scrollTo(0,0);
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const STATE = {
+  currentPlan: 'FREE',
+  profile: {
+    name: 'Kofi Mensah',
+    job: 'Directeur Commercial',
+    entreprise: 'AMANI Corp',
+    location: 'Abidjan, CI',
+    tel: '+225 07 00 00 00',
+    email: 'kofi@amani.com',
+    id: 'LW-48291'
+  },
+  orders: [
+    {id:'CMD-0051', client:'Ama Serwaa', type:'Classique', montant:'2 500 FCFA', date:'12/05/2026', statut:'Nouveau', lwid:'LW-72841', pwd:'Kx@9mP3z'},
+    {id:'CMD-0050', client:'Boubacar Diallo', type:'B2B · 20', montant:'Devis', date:'11/05/2026', statut:'En cours', lwid:'LW-65392', pwd:'Bd@7nQ2w'},
+    {id:'CMD-0049', client:'Fatou Camara', type:'Classique', montant:'2 500 FCFA', date:'10/05/2026', statut:'Livré', lwid:'LW-58103', pwd:'Fc@4rS8j'},
+    {id:'CMD-0048', client:'Moussa Koné', type:'Classique', montant:'2 500 FCFA', date:'09/05/2026', statut:'Livré', lwid:'LW-51247', pwd:'Mk@6tU1n'},
+    {id:'CMD-0047', client:'Aisha Traoré', type:'B2B · 10', montant:'Devis', date:'08/05/2026', statut:'Livré', lwid:'LW-44892', pwd:'At@3vW5m'},
+  ],
+  subs: { free: 1834, pro: 112, business: 22 },
+  pendingOrder: null
+};
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const map = {home:0, order:1, login:2, profile:3, offers:4, admin:5};
+  document.querySelectorAll('.pn')[map[id]].classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'profile') renderProfile();
+  if (id === 'admin') initAdmin();
 }
-function selectType(t){
-  document.getElementById('type-classic').classList.toggle('sel',t==='classic');
-  document.getElementById('type-b2b').classList.toggle('sel',t==='b2b');
-  document.getElementById('form-classic').style.display=t==='classic'?'block':'none';
-  document.getElementById('form-b2b').style.display=t==='b2b'?'block':'none';
-  document.getElementById('payment-section').style.display=t==='classic'?'flex':'none';
-  document.getElementById('payment-section-content').style.display=t==='classic'?'block':'none';
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function showToast(msg, isErr = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isErr ? ' err' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
 }
-function selPay(el){document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
-function showModal(){document.getElementById('order-modal').classList.add('open');}
-function closeModal(){document.getElementById('order-modal').classList.remove('open');goPage('login',document.querySelectorAll('.pnav-btn')[2]);}
-function toggleFaq(el){el.classList.toggle('open');}
-function generateCredentials(){
-  const id='LW-'+Math.floor(10000+Math.random()*90000);
-  const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#!';
-  let p='';for(let i=0;i<10;i++)p+=c[Math.floor(Math.random()*c.length)];
-  document.getElementById('out-id').textContent=id;
-  document.getElementById('out-pwd').textContent=p;
+
+// ══════════════════════════════════════
+// PAGE COMMANDER
+// ══════════════════════════════════════
+function selectOrderType(type) {
+  document.getElementById('topt-classic').classList.toggle('sel', type === 'classic');
+  document.getElementById('topt-b2b').classList.toggle('sel', type === 'b2b');
+  document.getElementById('form-classic').style.display = type === 'classic' ? 'block' : 'none';
+  document.getElementById('form-b2b').style.display = type === 'b2b' ? 'block' : 'none';
+  document.getElementById('pay-section').style.display = type === 'classic' ? 'block' : 'none';
+  document.getElementById('sum-type').textContent = type === 'classic' ? 'Carte Classique' : 'Carte B2B';
+  document.getElementById('sum-price').textContent = type === 'classic' ? '2 500 FCFA' : 'Sur devis';
+  document.getElementById('sum-total').textContent = type === 'classic' ? '2 500 FCFA' : 'Sur devis';
+}
+
+function selPay(el) {
+  document.querySelectorAll('.popt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function submitOrder() {
+  const isB2b = document.getElementById('topt-b2b').classList.contains('sel');
+  if (isB2b) {
+    const nom = document.getElementById('b-nom').value.trim();
+    const resp = document.getElementById('b-resp').value.trim();
+    const email = document.getElementById('b-email').value.trim();
+    if (!nom || !resp || !email) { showToast('Veuillez remplir tous les champs obligatoires.', true); return; }
+    showToast('Demande de devis envoyée ! Nous vous contacterons sous 24h. ✓');
+    return;
+  }
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const nom = document.getElementById('f-nom').value.trim();
+  const poste = document.getElementById('f-poste').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const adresse = document.getElementById('f-adresse').value.trim();
+  if (!prenom || !nom || !poste || !tel || !email || !adresse) {
+    showToast('Veuillez remplir tous les champs obligatoires (*).', true); return;
+  }
+  // Génère un ID et mot de passe
+  const newId = 'LW-' + Math.floor(10000 + Math.random() * 90000);
+  const newPwd = genPwd();
+  document.getElementById('modal-id').textContent = newId;
+  document.getElementById('modal-pwd').textContent = newPwd;
+  STATE.pendingOrder = {
+    id: 'CMD-' + String(STATE.orders.length + 52).padStart(4, '0'),
+    client: prenom + ' ' + nom,
+    type: 'Classique',
+    montant: '2 500 FCFA',
+    date: new Date().toLocaleDateString('fr-FR'),
+    statut: 'Nouveau',
+    lwid: newId,
+    pwd: newPwd
+  };
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function confirmOrder() {
+  document.getElementById('order-modal').classList.remove('open');
+  if (STATE.pendingOrder) {
+    STATE.orders.unshift(STATE.pendingOrder);
+    // Pré-rempli le profil avec les infos saisies
+    const prenom = document.getElementById('f-prenom').value.trim();
+    const nom = document.getElementById('f-nom').value.trim();
+    const poste = document.getElementById('f-poste').value.trim();
+    const ent = document.getElementById('f-entreprise').value.trim();
+    const tel = document.getElementById('f-tel').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (prenom && nom) {
+      STATE.profile.name = prenom + ' ' + nom;
+      STATE.profile.job = poste || STATE.profile.job;
+      STATE.profile.entreprise = ent || STATE.profile.entreprise;
+      STATE.profile.tel = tel || STATE.profile.tel;
+      STATE.profile.email = email || STATE.profile.email;
+      STATE.profile.id = STATE.pendingOrder.lwid;
+    }
+    STATE.pendingOrder = null;
+  }
+  // Redirige vers connexion
+  goPage('login', document.querySelectorAll('.pn')[2]);
+  document.getElementById('l-id').value = STATE.profile.id;
+  showToast('Commande enregistrée ! Connectez-vous avec vos identifiants. ✓');
+}
+
+// ══════════════════════════════════════
+// PAGE CONNEXION
+// ══════════════════════════════════════
+function doLogin() {
+  const id = document.getElementById('l-id').value.trim().toUpperCase();
+  const pwd = document.getElementById('l-pwd').value.trim();
+  const err = document.getElementById('login-err');
+  // Validation simple : ID commence par LW- et a 5 chiffres
+  const validId = /^LW-\d{5}$/.test(id);
+  if (!validId || pwd.length < 3) {
+    err.classList.add('show');
+    document.getElementById('l-id').classList.add('err');
+    document.getElementById('l-pwd').classList.add('err');
+    showToast('Identifiant ou mot de passe incorrect.', true);
+    return;
+  }
+  err.classList.remove('show');
+  document.getElementById('l-id').classList.remove('err');
+  document.getElementById('l-pwd').classList.remove('err');
+  // Mise à jour de l'ID du profil si différent
+  if (id !== STATE.profile.id) STATE.profile.id = id;
+  showToast('Connexion réussie ! Bienvenue 👋');
+  goPage('profile', document.querySelectorAll('.pn')[3]);
+}
+
+// ══════════════════════════════════════
+// PAGE PROFIL
+// ══════════════════════════════════════
+function renderProfile() {
+  const p = STATE.profile;
+  const initials = p.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+  document.getElementById('prof-avatar').textContent = initials;
+  document.getElementById('prof-name').textContent = p.name;
+  document.getElementById('prof-job').textContent = p.job;
+  document.getElementById('prof-comp').textContent = p.entreprise + (p.location ? ' · ' + p.location : '');
+  document.getElementById('prof-tel').textContent = p.tel;
+  document.getElementById('prof-email-d').textContent = p.email;
+  document.getElementById('prof-ent').textContent = p.entreprise;
+  document.getElementById('prof-loc').textContent = p.location;
+  document.getElementById('prof-url').textContent = 'leadwase.com/profil/' + p.id;
+  document.getElementById('prof-plan').textContent = STATE.currentPlan;
+  buildQr();
+}
+
+function openEditProfile() {
+  const p = STATE.profile;
+  document.getElementById('ep-name').value = p.name;
+  document.getElementById('ep-job').value = p.job;
+  document.getElementById('ep-ent').value = p.entreprise;
+  document.getElementById('ep-loc').value = p.location;
+  document.getElementById('ep-tel').value = p.tel;
+  document.getElementById('ep-email').value = p.email;
+  document.getElementById('edit-overlay').classList.add('open');
+}
+
+function closeEditProfile() {
+  document.getElementById('edit-overlay').classList.remove('open');
+}
+
+function saveProfile() {
+  STATE.profile.name = document.getElementById('ep-name').value.trim() || STATE.profile.name;
+  STATE.profile.job = document.getElementById('ep-job').value.trim() || STATE.profile.job;
+  STATE.profile.entreprise = document.getElementById('ep-ent').value.trim() || STATE.profile.entreprise;
+  STATE.profile.location = document.getElementById('ep-loc').value.trim() || STATE.profile.location;
+  STATE.profile.tel = document.getElementById('ep-tel').value.trim() || STATE.profile.tel;
+  STATE.profile.email = document.getElementById('ep-email').value.trim() || STATE.profile.email;
+  closeEditProfile();
+  renderProfile();
+  showToast('Profil mis à jour avec succès ✓');
+}
+
+function saveContact() {
+  const p = STATE.profile;
+  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${p.name}\nORG:${p.entreprise}\nTITLE:${p.job}\nTEL:${p.tel}\nEMAIL:${p.email}\nURL:https://leadwase.com/profil/${p.id}\nEND:VCARD`;
+  const blob = new Blob([vcard], {type: 'text/vcard'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = p.name.replace(' ', '_') + '.vcf'; a.click();
+  URL.revokeObjectURL(url);
+  showToast('Contact téléchargé en .vcf ✓');
+}
+
+function callPhone() { showToast('📞 ' + STATE.profile.tel); }
+function sendEmail() {
+  window.location.href = 'mailto:' + STATE.profile.email;
+  showToast('✉️ Ouverture du client mail...');
+}
+
+// ══════════════════════════════════════
+// PAGE OFFRES
+// ══════════════════════════════════════
+function upgradePlan(plan, price) {
+  STATE.currentPlan = plan;
+  STATE.subs[plan.toLowerCase()]++;
+  if (plan === 'PRO') STATE.subs.free = Math.max(0, STATE.subs.free - 1);
+  else { STATE.subs.free = Math.max(0, STATE.subs.free - 1); STATE.subs.pro = Math.max(0, STATE.subs.pro - 1); }
+  document.getElementById('btn-free').textContent = plan === 'FREE' ? 'Offre actuelle' : 'Offre Free';
+  showToast('✅ Passage à l\'offre ' + plan + ' confirmé !');
+  setTimeout(() => { goPage('profile', document.querySelectorAll('.pn')[3]); }, 1200);
+}
+
+// ══════════════════════════════════════
+// QR CODE
+// ══════════════════════════════════════
+function buildQr() {
+  const qr = document.getElementById('qr-render');
+  if (!qr) return;
+  qr.innerHTML = '';
+  const pat = [1,1,1,0,1,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,0,0,0,1,0,0,0,1,0,1,0,0,1,1,0,1,1,0,1,0,1,1,1,1,0,0,1,0];
+  for (let i = 0; i < 49; i++) {
+    const c = document.createElement('div');
+    c.className = 'qc';
+    c.style.background = pat[i] ? 'var(--black)' : 'var(--white)';
+    qr.appendChild(c);
+  }
+}
+
+// ══════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════
+function initAdmin() {
+  const now = new Date();
+  const el = document.getElementById('admin-date');
+  if (el) el.textContent = now.toLocaleDateString('fr-FR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  updateKpis();
+  renderOrdersTable('orders-table-dash', STATE.orders.slice(0, 4));
+  renderOrdersTable('orders-table-full', STATE.orders);
+  renderSubs();
+}
+
+function updateKpis() {
+  document.getElementById('kpi-orders').textContent = STATE.orders.length + 44;
+  document.getElementById('kpi-rev').textContent = Math.floor((STATE.orders.length * 2500 + 250000) / 1000) + 'K';
+  document.getElementById('kpi-subs').textContent = STATE.subs.pro + STATE.subs.business;
+  const pending = STATE.orders.filter(o => o.statut === 'Nouveau').length;
+  document.getElementById('kpi-pending').textContent = pending;
+  const badge = document.getElementById('sb-orders-badge');
+  if (badge) badge.textContent = pending;
+}
+
+function renderOrdersTable(tableId, orders) {
+  const t = document.getElementById(tableId);
+  if (!t) return;
+  t.innerHTML = `<thead><tr>
+    <th>Commande</th><th>Client</th><th>Type</th><th>Montant</th><th>Date</th><th>Statut</th><th>Action</th>
+  </tr></thead><tbody>${orders.map((o, i) => `
+    <tr>
+      <td>#${o.id}</td>
+      <td>${o.client}</td>
+      <td>${o.type}</td>
+      <td>${o.montant}</td>
+      <td>${o.date}</td>
+      <td><span class="spill ${statusClass(o.statut)}">${o.statut}</span></td>
+      <td>
+        ${o.statut === 'Nouveau' ? `<button class="aabtn" onclick="markProcessing('${o.id}')">Traiter</button>` : ''}
+        ${o.statut === 'En cours' ? `<button class="aabtn" onclick="markDelivered('${o.id}')">Marquer livré</button>` : ''}
+        ${o.statut === 'Livré' ? `<button class="aabtn" onclick="showOrderDetail('${o.id}')">Détail</button>` : ''}
+      </td>
+    </tr>`).join('')}</tbody>`;
+}
+
+function statusClass(s) {
+  return s === 'Nouveau' ? 's-new' : s === 'En cours' ? 's-proc' : 's-del';
+}
+
+function filterOrders(val) {
+  const filtered = val === 'all' ? STATE.orders : STATE.orders.filter(o => o.statut === val);
+  renderOrdersTable('orders-table-full', filtered);
+}
+
+function markProcessing(id) {
+  const o = STATE.orders.find(x => x.id === id || '#' + x.id === id);
+  if (o) { o.statut = 'En cours'; updateKpis(); renderOrdersTable('orders-table-dash', STATE.orders.slice(0, 4)); renderOrdersTable('orders-table-full', STATE.orders); showToast('Commande ' + id + ' marquée En cours'); }
+}
+
+function markDelivered(id) {
+  const o = STATE.orders.find(x => x.id === id || '#' + x.id === id);
+  if (o) {
+    o.statut = 'Livré';
+    // Prérempli le formulaire de génération
+    document.getElementById('gen-name').value = o.client;
+    document.getElementById('gen-cmd').value = '#' + o.id;
+    document.getElementById('out-id').textContent = o.lwid;
+    document.getElementById('out-pwd').textContent = o.pwd;
+    document.getElementById('gen-output').classList.add('show');
+    updateKpis();
+    renderOrdersTable('orders-table-dash', STATE.orders.slice(0, 4));
+    renderOrdersTable('orders-table-full', STATE.orders);
+    showToast('Commande livrée ! Accès pré-remplis dans "Générer accès".');
+    setTimeout(() => switchAdmin('genaccess'), 1200);
+  }
+}
+
+function showOrderDetail(id) {
+  const o = STATE.orders.find(x => x.id === id);
+  if (!o) return;
+  showToast('ID: ' + o.lwid + ' · PWD: ' + o.pwd);
+}
+
+function switchAdmin(section, tabEl) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('admin-' + section).classList.add('active');
+  // Mobile tabs
+  if (tabEl) {
+    document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+  // Desktop sidebar highlight
+  ['dashboard','orders','genaccess','subs'].forEach(s => {
+    const el = document.getElementById('sb-' + s);
+    if (!el) return;
+    if (s === section) {
+      el.style.background = 'var(--green)';
+      el.style.color = 'var(--white)';
+    } else {
+      el.style.background = '';
+      el.style.color = 'var(--gray3)';
+    }
+  });
+}
+
+function renderSubs() {
+  const el = document.getElementById('subs-info');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="sub-row"><div><div class="sub-plan">Free</div><div class="sub-price">Sans abonnement</div></div><div class="sub-count">${STATE.subs.free.toLocaleString()}</div></div>
+    <div class="sub-row"><div><div class="sub-plan">Pro</div><div class="sub-price">3 500 FCFA/mois</div></div><div class="sub-count g">${STATE.subs.pro}</div></div>
+    <div class="sub-row"><div><div class="sub-plan">Business</div><div class="sub-price">9 900 FCFA/mois</div></div><div class="sub-count">${STATE.subs.business}</div></div>
+    <div class="sub-row" style="background:var(--gp);border-top:2px solid var(--green);"><div><div class="sub-plan">MRR Total</div><div class="sub-price">Revenus récurrents/mois</div></div><div class="sub-count g">${((STATE.subs.pro*3500 + STATE.subs.business*9900)/1000).toFixed(0)}K FCFA</div></div>
+  `;
+}
+
+// ══════════════════════════════════════
+// GÉNÉRER ACCÈS
+// ══════════════════════════════════════
+function generateCredentials() {
+  const name = document.getElementById('gen-name').value.trim();
+  const email = document.getElementById('gen-email').value.trim();
+  if (!name || !email) { showToast('Renseignez le nom et l\'email du client.', true); return; }
+  const id = 'LW-' + Math.floor(10000 + Math.random() * 90000);
+  const pwd = genPwd();
+  document.getElementById('out-id').textContent = id;
+  document.getElementById('out-pwd').textContent = pwd;
   document.getElementById('gen-output').classList.add('show');
+  showToast('Accès générés pour ' + name + ' ✓');
 }
-function generateFromOrder(name){
-  document.getElementById('gen-name').value=name;
-  generateCredentials();
-  document.querySelector('.admin-card:nth-child(2)').scrollIntoView({behavior:'smooth'});
+
+function copyCredentials() {
+  const id = document.getElementById('out-id').textContent;
+  const pwd = document.getElementById('out-pwd').textContent;
+  const text = 'Identifiant LeadWase : ' + id + '\nMot de passe : ' + pwd;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Accès copiés dans le presse-papiers ✓'));
+  } else {
+    showToast('ID: ' + id + ' | PWD: ' + pwd);
+  }
 }
-// QR Code
-const qr=document.getElementById('qr-render');
-if(qr){
-  const pat=[1,1,1,0,1,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,0,0,0,1,0,0,0,1,0,1,0,0,1,1,0,1,1,0,1,0,1,1,1,1,0,0,1,0,0,1,1,1,0,1,0,1,0,0,1,1,1,1,0,1,0,1,1,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0,1,1,0,1,0,0,1,1,1,0,1,1,1,0,0,1,0,0,1,0,1,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,1,0,1,0,1,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0,0,0];
-  pat.forEach(v=>{const c=document.createElement('div');c.className='qc';c.style.background=v?'var(--black)':'var(--white)';qr.appendChild(c);});
+
+function genPwd() {
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#!';
+  let p = '';
+  for (let i = 0; i < 10; i++) p += c[Math.floor(Math.random() * c.length)];
+  return p;
 }
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+buildQr();
+renderProfile();
+
+// Initialise date admin
+const now = new Date();
+const el = document.getElementById('admin-date');
+if (el) el.textContent = now.toLocaleDateString('fr-FR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
 </script>
 </body>
 </html>
